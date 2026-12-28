@@ -1,6 +1,5 @@
 import type { SoftwareApplication } from "schema-dts"
 
-import { Bee } from "@/components/brand-logo"
 import { HoneyDrips } from "@/components/honey-drips"
 import { PageJsonLd } from "@/components/json-ld"
 import { TimelineDemo } from "@/components/timeline-demo"
@@ -57,7 +56,7 @@ const faqs = [
   },
   {
     question: "Why does macOS warn me when I open it?",
-    answer: "Apple hasn't checked this beta yet. Only allow a copy you got from this site or our GitHub.",
+    answer: "Apple hasn't checked this beta yet. Only allow a copy you got from this site.",
   },
   {
     question: "Which clips does it work with?",
@@ -157,49 +156,35 @@ export default function Home() {
     <>
       <PageJsonLd page={pages.home} nodes={[softwareJsonLd, faqJsonLd(pages.home, faqs)]} />
 
-      <div className="-mb-px bg-bee pb-px">
-        <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-          <a href="#top" className={`flex items-center gap-2.5 rounded-md ${focusRing}`}>
-            <Bee className="w-8" />
-            <span className="font-display text-2xl font-extrabold tracking-tight">{name}</span>
-          </a>
-          <nav aria-label="Main" className="flex items-center gap-5 text-sm font-medium sm:gap-7 sm:text-base">
-            <a href="#install" className={`rounded-sm underline-offset-4 hover:underline ${focusRing}`}>Install</a>
-            <a href="#questions" className={`rounded-sm underline-offset-4 hover:underline ${focusRing}`}>Questions</a>
-            <a href={app.repoUrl} className={`hidden rounded-sm underline-offset-4 hover:underline sm:block ${focusRing}`}>GitHub</a>
-          </nav>
-        </header>
-      </div>
-
-      <main id="top">
+      <main>
         <section className="relative bg-bee">
-          <div className="mx-auto max-w-6xl px-5 pt-10 pb-8 sm:px-8 sm:pt-16 sm:pb-12">
+          <div className="mx-auto max-w-6xl px-5 pt-10 pb-6 sm:px-8 sm:pt-14 sm:pb-8">
             <h1 className="max-w-4xl font-display text-[clamp(2.9rem,8.4vw,6.5rem)] leading-[0.94] font-extrabold tracking-[-0.035em] text-balance">
               Buzz off the pauses, breaths and ums.
             </h1>
-            <div className="relative mt-7 sm:mt-9">
+            <div className="relative mt-6 sm:mt-7">
               <p className="max-w-xl text-lg leading-relaxed text-pretty sm:text-xl">
                 {name} is a Final Cut Pro extension that cuts them from every synced layer at
                 once, so your whole project stays in sync.
               </p>
-              <div className="mt-8 flex flex-col items-start gap-3">
+              <div className="mt-6 flex flex-col items-start gap-3">
                 <DownloadButton />
-                <p className="max-w-44 text-sm sm:max-w-none">
-                  Apple silicon, <span className="whitespace-nowrap">macOS {app.macOS}+,</span>{" "}
+                <p className="max-w-48 text-sm sm:max-w-none">
+                  Requires Apple silicon, <span className="whitespace-nowrap">macOS {app.macOS}+,</span>{" "}
                   <span className="whitespace-nowrap">Final Cut Pro {app.finalCut}+</span>
                 </p>
               </div>
             </div>
-            <div className="mt-10 sm:mt-14">
+            <div className="mt-9 sm:mt-10">
               <TimelineDemo />
             </div>
           </div>
           <HoneyDrips />
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 pt-36 pb-20 sm:px-8 sm:pt-60 sm:pb-28">
+        <section className="mx-auto max-w-6xl px-5 pt-32 pb-14 sm:px-8 sm:pt-48 sm:pb-20">
           <h2 className={heading}>It cuts what you&apos;d cut by hand</h2>
-          <dl className="mt-12 grid gap-10 md:grid-cols-3">
+          <dl className="mt-9 grid gap-10 md:grid-cols-3">
             {removes.map((item) => (
               <div key={item.title}>
                 <dt className="font-display text-2xl font-bold">
@@ -213,9 +198,9 @@ export default function Home() {
         </section>
 
         <section className="bg-muted">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
             <h2 className={heading}>One cut, every layer</h2>
-            <ol className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
+            <ol className="mt-9 grid gap-12 md:grid-cols-3 md:gap-10">
               {steps.map((step) => (
                 <li key={step.title}>
                   {step.picture}
@@ -224,16 +209,13 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <p className="mt-12 text-pretty text-muted-foreground">
-              Titles are shortened, never split. Clips with the Music or Effects role play on.
-            </p>
           </div>
         </section>
 
         <section id="install" className="bg-ink text-white">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
             <h2 className={heading}>Up and buzzing in four steps</h2>
-            <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+            <ol className="mt-9 grid gap-x-12 gap-y-10 md:grid-cols-2">
               {install.map((step, i) => (
                 <li key={step.title} className="flex gap-5">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-bee font-display text-xl font-extrabold text-ink" aria-hidden="true">
@@ -246,13 +228,13 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <p className="mt-12 text-white/75">
+            <p className="mt-9 text-white/75">
               Stuck? The full guide is in your download.
             </p>
           </div>
         </section>
 
-        <section id="questions" className="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
+        <section id="questions" className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
           <h2 className={heading}>Questions</h2>
           <div className="mt-10 divide-y divide-ink/15 border-y border-ink/15">
             {faqs.map((faq) => (
@@ -270,7 +252,7 @@ export default function Home() {
         </section>
 
         <section className="relative bg-bee">
-          <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-16 sm:px-8 sm:py-20 md:flex-row md:items-center md:justify-between">
+          <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-14 sm:px-8 sm:py-16 md:flex-row md:items-center md:justify-between">
             <h2 className={`${heading} max-w-md`}>Give your next video a buzzcut</h2>
             <DownloadButton />
           </div>
@@ -278,17 +260,11 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="overflow-hidden bg-ink px-5 pt-40 pb-8 text-white/70 sm:px-8 sm:pt-64 sm:pb-12">
-        <ul className="mx-auto flex max-w-[110rem] gap-6">
-          <li><a href={app.repoUrl} className="rounded-sm underline-offset-4 outline-none hover:text-white hover:underline focus-visible:ring-3 focus-visible:ring-bee">GitHub</a></li>
-          <li><a href={app.issuesUrl} className="rounded-sm underline-offset-4 outline-none hover:text-white hover:underline focus-visible:ring-3 focus-visible:ring-bee">Report a problem</a></li>
-        </ul>
-        <div aria-hidden="true" className="@container mx-auto mt-10 max-w-[110rem] sm:mt-14">
-          <p className="flex items-baseline justify-between font-display text-[19.6cqw] leading-[0.75] font-extrabold tracking-[-0.04em] text-bee uppercase">
-            {name}
-            <Bee on="black" className="w-[0.66em]" />
-          </p>
-        </div>
+      <footer className="overflow-hidden bg-ink px-3 pt-32 pb-3 sm:px-5 sm:pt-48 sm:pb-5">
+        {/* The box hugs the letters, so the word runs the full width at any size. */}
+        <svg viewBox="6.9 0 369.6 67.9" aria-hidden="true" className="w-full fill-bee font-display text-[100px] font-extrabold tracking-[-0.035em]">
+          <text y="66.2">{name}</text>
+        </svg>
       </footer>
     </>
   )

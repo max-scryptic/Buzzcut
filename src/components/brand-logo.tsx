@@ -1,25 +1,6 @@
 import Image from "next/image"
 import { cn } from "cn"
 
-/** The bee, drawn for what it sits on. Decorative: the text beside it says it all. */
-export function Bee({
-  on = "yellow",
-  className,
-}: {
-  on?: "yellow" | "black"
-  className?: string
-}) {
-  return (
-    <Image
-      src={`/brand/bee-on-${on}.svg`}
-      width={348}
-      height={448}
-      alt=""
-      className={cn("h-auto", className)}
-    />
-  )
-}
-
 const WING = "M266 122C276 48 338 4 428 6C428 82 372 134 282 136Q268 134 266 122Z"
 const BODY = [
   "M248.2 144.5Q256.0 140.0 263.8 144.5L347.7 192.9Q355.5 197.4 346.9 200.2L129.5 270.9Q120.9 273.7 120.9 264.7L120.9 227.0Q120.9 218.0 128.7 213.5Z",

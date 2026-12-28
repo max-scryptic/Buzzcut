@@ -50,8 +50,6 @@ export const siteConfig = {
     version: "0.1.3",
     downloadUrl:
       "https://github.com/max-scryptic/Buzzcut/releases/latest/download/Buzzcut.zip",
-    repoUrl: "https://github.com/max-scryptic/Buzzcut",
-    issuesUrl: "https://github.com/max-scryptic/Buzzcut/issues",
     macOS: "26.6",
     finalCut: "13",
   },

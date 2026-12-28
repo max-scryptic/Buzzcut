@@ -94,7 +94,7 @@ export function TimelineDemo() {
 
   return (
     <div className="relative rounded-3xl bg-ink p-4 text-white sm:p-7">
-      <div className="absolute right-0 bottom-full mb-4 w-14 min-[360px]:w-17 animate-[hover_4s_ease-in-out_infinite] motion-reduce:animate-none sm:right-10 sm:mb-6 sm:w-28 lg:right-16 lg:mb-9 lg:w-48 xl:right-24 xl:mb-10 xl:w-56">
+      <div className="absolute right-0 bottom-full mb-4 w-14 min-[360px]:w-17 animate-[hover_4s_ease-in-out_infinite] motion-reduce:animate-none sm:right-10 sm:mb-5 sm:w-24 lg:right-12 lg:mb-7 lg:w-48 xl:right-2 xl:mb-8 xl:w-72">
         <BuzzingBee buzzing={cutting} className="w-full" />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
