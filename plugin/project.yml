@@ -1,0 +1,48 @@
+name: Breathless
+options: { bundleIdPrefix: local.breathless, deploymentTarget: { macOS: "26.0" }, createIntermediateGroups: true }
+packages: { BreathlessCore: { path: Core } }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: Apple Development
+    DEVELOPMENT_TEAM: JKND3JM2SC
+    ARCHS: arm64
+targets:
+  Breathless:
+    type: application
+    platform: macOS
+    sources: [App, Shared, { path: Breathless.icns, buildPhase: resources }]
+    dependencies: [{ package: BreathlessCore }, { target: BreathlessPanel }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: local.breathless.app } }
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Breathless
+        CFBundleIconFile: Breathless
+        LSApplicationCategoryType: public.app-category.video
+        CFBundleDocumentTypes:
+          - { CFBundleTypeName: Media, CFBundleTypeRole: Viewer, LSHandlerRank: None, LSItemContentTypes: [public.movie, public.audio, com.apple.finalcutpro.xml] }
+  BreathlessPanel:
+    type: app-extension
+    platform: macOS
+    sources: [Panel, Shared]
+    dependencies: [{ package: BreathlessCore }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.breathless.app.panel
+        CODE_SIGN_ENTITLEMENTS: Panel/Panel.entitlements
+        # Final Cut's own copies are used in place, so nothing of Apple's is bundled.
+        FRAMEWORK_SEARCH_PATHS: '"/Applications/Final Cut Pro.app/Contents/Frameworks"'
+        LD_RUNPATH_SEARCH_PATHS: '"/Applications/Final Cut Pro.app/Contents/Frameworks" @executable_path/../Frameworks'
+        OTHER_LDFLAGS: ["-framework", ProExtension, "-framework", ProExtensionHost, "-e", _ProExtensionMain]
+    info:
+      path: Panel/Info.plist
+      properties:
+        CFBundleDisplayName: Breathless
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.FinalCut.WorkflowExtension
+          ProExtensionPrincipalViewControllerClass: PanelController
+          ProExtensionAttributes: { ContentViewMinimumWidth: 480, ContentViewMinimumHeight: 320 }
