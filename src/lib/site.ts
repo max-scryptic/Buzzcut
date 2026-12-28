@@ -12,7 +12,7 @@ export const siteConfig = {
   // summary. Aim for one plain sentence of 120 to 160 characters that says what
   // the product is and who it is for: answer engines quote it verbatim.
   description:
-    "Buzzcut cuts the pauses, breaths and filler words out of talking videos in Final Cut Pro, and keeps your camera, screen and mic layers in sync.",
+    "Buzzcut is a Final Cut Pro extension that cuts pauses, breaths and filler words from every synced layer at once, so your whole project stays in sync.",
   // Optional longer context for llms.txt. Leave empty to omit.
   summary:
     "Buzzcut is a free beta Mac app and Final Cut Pro workflow extension. It works on synchronized clips, multicam clips and stacked projects, sends back a new project, and runs entirely on the Mac.",
@@ -51,8 +51,6 @@ export const siteConfig = {
     downloadUrl:
       "https://github.com/max-scryptic/Buzzcut/releases/latest/download/Buzzcut.zip",
     repoUrl: "https://github.com/max-scryptic/Buzzcut",
-    guideUrl:
-      "https://github.com/max-scryptic/Buzzcut/blob/main/plugin/INSTALL.md",
     issuesUrl: "https://github.com/max-scryptic/Buzzcut/issues",
     macOS: "26.6",
     finalCut: "13",

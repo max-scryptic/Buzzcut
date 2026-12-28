@@ -2,7 +2,7 @@
 
 # Buzzcut
 
-Buzzcut is a free Final Cut Pro extension that cuts the pauses, breaths and filler words out of talking videos. It makes the same cuts on every synced layer, so your camera, screen recording and microphone stay in sync, and sends back a new project you can keep editing.
+Buzzcut is a free Final Cut Pro extension that cuts the pauses, breaths and filler words out of your videos. It makes the same cuts on every synced layer, so everything stays in sync, and sends back a new project you can keep editing.
 
 **[Download Buzzcut for Mac](https://github.com/max-scryptic/Buzzcut/releases/latest/download/Buzzcut.zip)** (beta)
 

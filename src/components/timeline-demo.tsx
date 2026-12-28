@@ -1,9 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { cn } from "cn"
 
-import { Bee } from "@/components/brand-logo"
+import { BuzzingBee } from "@/components/brand-logo"
 
 /*
  * An illustration of what the app does to a synced project: the same moments
@@ -28,8 +28,13 @@ const SEGMENTS: { kind: Kind; length: number }[] = [
   { kind: "silence", length: 4 },
 ]
 
+const SWEEP_MS = 1500
+const CLOSE_MS = 450
+
 const TOTAL = SEGMENTS.reduce((sum, s) => sum + s.length, 0)
 const KEPT = SEGMENTS.reduce((sum, s) => sum + (s.kind === "talk" ? s.length : 0), 0)
+const startOf = (index: number) =>
+  SEGMENTS.slice(0, index).reduce((sum, s) => sum + s.length, 0)
 const count = (kind: Kind) => SEGMENTS.filter((s) => s.kind === kind).length
 const clock = (tenths: number) =>
   `0:${String(Math.round(tenths / 10)).padStart(2, "0")}`
@@ -58,9 +63,9 @@ const FILL: Record<Exclude<Kind, "talk">, string> = {
 }
 
 const TRACKS = [
-  { name: "Face", talk: "bg-[#6b5cff]" },
-  { name: "Screen", talk: "bg-[#2f7d6b]" },
-  { name: "Mic", talk: "bg-white/10" },
+  { name: "Video 1", talk: "bg-[#6b5cff]" },
+  { name: "Video 2", talk: "bg-[#2f7d6b]" },
+  { name: "Audio", talk: "bg-white/10" },
 ] as const
 
 const LEGEND = [
@@ -70,10 +75,28 @@ const LEGEND = [
 ] as const
 
 export function TimelineDemo() {
-  const [cut, setCut] = useState(false)
+  // The playhead drops each marked bit as it passes, then the gaps close.
+  const [phase, setPhase] = useState<"full" | "cutting" | "cut">("full")
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const cut = phase === "cut"
+  const cutting = phase === "cutting"
+  const started = phase !== "full"
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  function toggle() {
+    if (cutting) return
+    if (cut) return setPhase("full")
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setPhase("cut")
+    setPhase("cutting")
+    timer.current = setTimeout(() => setPhase("cut"), SWEEP_MS + CLOSE_MS)
+  }
 
   return (
-    <div className="rounded-3xl bg-ink p-4 text-white sm:p-7">
+    <div className="relative rounded-3xl bg-ink p-4 text-white sm:p-7">
+      <div className="absolute right-0 bottom-full mb-4 w-14 min-[360px]:w-17 animate-[hover_4s_ease-in-out_infinite] motion-reduce:animate-none sm:right-10 sm:mb-6 sm:w-28 lg:right-16 lg:mb-9 lg:w-48 xl:right-24 xl:mb-10 xl:w-56">
+        <BuzzingBee buzzing={cutting} className="w-full" />
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <p className="font-mono text-2xl tabular-nums sm:text-3xl" aria-live="polite">
           {cut ? (
@@ -87,10 +110,11 @@ export function TimelineDemo() {
         </p>
         <button
           type="button"
-          onClick={() => setCut((was) => !was)}
+          onClick={toggle}
+          aria-disabled={cutting}
           className="h-11 min-w-36 cursor-pointer rounded-full bg-bee px-6 font-semibold text-ink transition-transform outline-none hover:brightness-105 focus-visible:ring-3 focus-visible:ring-white active:scale-97 motion-reduce:transition-none"
         >
-          {cut ? "Put it back" : "Buzz it"}
+          {cut ? "Put it back" : cutting ? "Buzzing" : "Buzz it"}
         </button>
       </div>
 
@@ -101,33 +125,38 @@ export function TimelineDemo() {
               <span className="flex w-12 shrink-0 items-center text-xs text-white/65 sm:w-16 sm:text-sm">
                 {track.name}
               </span>
-              <div className={cn("flex min-w-0 flex-1", track.name === "Mic" ? "h-20 sm:h-28" : "h-9 sm:h-12")}>
+              <div className={cn("flex min-w-0 flex-1", track.name === "Audio" ? "h-20 sm:h-28" : "h-9 sm:h-12")}>
                 {SEGMENTS.map((segment, i) => {
                   const removed = segment.kind !== "talk"
                   return (
                     <div
                       key={i}
                       style={{
-                        width: cut && removed ? "0%" : `${((segment.length / TOTAL) * 100).toFixed(3)}%`,
-                        transitionDelay: `${i * 55}ms`,
+                        width: started && removed ? "0%" : `${((segment.length / TOTAL) * 100).toFixed(3)}%`,
+                        transitionDuration: `${CLOSE_MS}ms`,
+                        transitionDelay: started ? `${SWEEP_MS}ms` : "0ms",
                       }}
                       className={cn(
-                        "h-full shrink-0 overflow-hidden transition-[width] duration-300 ease-in motion-reduce:transition-none",
+                        "h-full shrink-0 overflow-hidden transition-[width] ease-in-out motion-reduce:transition-none",
                         removed ? "" : "border-r border-ink"
                       )}
                     >
                       <div
+                        style={{
+                          transitionDelay: started ? `${Math.round((startOf(i) / TOTAL) * SWEEP_MS)}ms` : "250ms",
+                        }}
                         className={cn(
-                          "flex h-full w-full items-center",
-                          track.name === "Mic" && "gap-px",
+                          "flex h-full w-full items-center transition-[translate,opacity] duration-250 ease-in motion-reduce:transition-none",
+                          started && removed && "translate-y-full opacity-0",
+                          track.name === "Audio" && "gap-px",
                           segment.kind === "talk"
                             ? cn("rounded-[5px]", track.talk)
-                            : track.name === "Mic"
+                            : track.name === "Audio"
                               ? "bg-white/5"
                               : FILL[segment.kind]
                         )}
                       >
-                        {track.name === "Mic" &&
+                        {track.name === "Audio" &&
                           waveform(segment.kind, Math.ceil(segment.length / 2) + 1, i + 1).map((height, bar) => (
                             <span
                               key={bar}
@@ -146,12 +175,13 @@ export function TimelineDemo() {
             </div>
           ))}
         </div>
-        {cut && (
+        {cutting && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 flex w-full animate-[bee-pass_1.1s_ease-in_forwards] items-center motion-reduce:hidden"
+            style={{ animationDuration: `${SWEEP_MS}ms` }}
+            className="pointer-events-none absolute inset-y-0 right-0 left-15 animate-[playhead_linear_forwards] motion-reduce:hidden sm:left-19"
           >
-            <Bee on="timeline" className="w-18 sm:w-26" />
+            <div className="h-full w-0.5 bg-white" />
           </div>
         )}
       </div>

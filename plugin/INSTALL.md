@@ -1,6 +1,6 @@
 # Install and use Buzzcut
 
-Buzzcut finds the pauses, breaths and filler words in your talking videos and cuts them from every synced layer in Final Cut Pro.
+Buzzcut finds the pauses, breaths and filler words in your videos and cuts them from every synced layer in Final Cut Pro.
 
 ## What you need
 
@@ -31,7 +31,7 @@ Too tight, or not tight enough? Change **Pace** to Gentle, Natural or Tight, the
 
 ## What happens to each layer
 
-- Camera, screen and microphone recordings are all cut at the same moments, so they stay in sync.
+- Every synced or stacked video and audio layer is cut at the same moments, so it all stays in sync.
 - Titles, captions and stills are shortened, not split.
 - Clips with the Music or Effects role carry on uncut. Set that role on background music before you start.
 - Nothing is cut across a transition or a speed change. The panel tells you how many cuts it skipped.

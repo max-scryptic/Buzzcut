@@ -1,6 +1,7 @@
 import type { SoftwareApplication } from "schema-dts"
 
-import { Bee, BrandLogo } from "@/components/brand-logo"
+import { Bee } from "@/components/brand-logo"
+import { HoneyDrips } from "@/components/honey-drips"
 import { PageJsonLd } from "@/components/json-ld"
 import { TimelineDemo } from "@/components/timeline-demo"
 import { createMetadata, pages } from "@/lib/seo"
@@ -12,69 +13,59 @@ export const metadata = createMetadata(pages.home)
 const { name, app } = siteConfig
 
 const removes = [
-  {
-    title: "Pauses",
-    swatch: "bg-cut-silence",
-    text: "Dead air gets shortened to a natural beat. Pick a gentle, natural or tight pace.",
-  },
-  {
-    title: "Breaths",
-    swatch: "bg-cut-breath",
-    text: "It listens for the breath itself, not just the quiet, so gasps between lines go too.",
-  },
-  {
-    title: "Filler words",
-    swatch: "bg-cut-filler",
-    text: "Um, uh, er and hmm come out. Words like \"so\" and \"like\" are left for you to judge.",
-  },
+  { title: "Pauses", swatch: "bg-cut-silence", text: "Shortened to a natural beat." },
+  { title: "Breaths", swatch: "bg-cut-breath", text: "The gasps between lines." },
+  { title: "Filler words", swatch: "bg-cut-filler", text: "Um, uh, er and hmm." },
 ]
 
-const layers = [
-  ["Camera, screen and mic recordings", "Cut together at the same moments"],
-  ["Titles, captions and stills", "Shortened, never split"],
-  ["Clips with the Music or Effects role", "Play on, uncut"],
-  ["Transitions and speed changes", "Left alone, and you're told what was skipped"],
+const steps = [
+  {
+    title: "Sync your media",
+    text: "A synced clip, a multicam clip or stacked layers.",
+    picture: <SyncPicture />,
+  },
+  {
+    title: `Drop it into ${name}`,
+    text: "It listens, then marks what to cut.",
+    picture: <MarkPicture />,
+  },
+  {
+    title: "Every layer is cut together",
+    text: "Same points, all the way down the stack.",
+    picture: <CutPicture />,
+  },
 ]
 
 const install = [
+  { title: "Move it to Applications", text: `Unzip the download and drag ${name} in.` },
   {
-    title: `Move ${name} to Applications`,
-    text: `Unzip the download and drag ${name} into your Applications folder.`,
+    title: "Allow it once",
+    text: "Open it and click Done. Then go to System Settings > Privacy & Security and click Open Anyway.",
   },
-  {
-    title: "Open it and allow it once",
-    text: `macOS will say it can't check the app. Click Done, then go to System Settings > Privacy & Security, find the message about ${name} and click Open Anyway.`,
-  },
-  {
-    title: "Restart Final Cut Pro",
-    text: `Then choose Window > Extensions > ${name} to open the panel.`,
-  },
-  {
-    title: "Drag in your synced project",
-    text: "Click it once in the browser, then drag it onto the panel. A new, tightened project comes back, ready to edit.",
-  },
+  { title: "Restart Final Cut Pro", text: `Choose Window > Extensions > ${name}.` },
+  { title: "Drag in your synced project", text: "Click it once first, then drag. A tightened copy comes back." },
 ]
 
 const faqs = [
   {
     question: "Does it change my original project?",
-    answer: `No. ${name} sends a new project back to Final Cut Pro and leaves the original as it was. Every cut in the new project is a normal edit, so you can drag an edge to bring something back.`,
+    answer: "No. You get a new project, and every cut in it is a normal edit you can undo.",
   },
   {
     question: "Does my footage get uploaded?",
-    answer: "No. Your video and audio stay on your Mac. The first time you use it, macOS may download Apple's speech model, which then runs on your Mac.",
+    answer: "No. Your video and audio stay on your Mac.",
   },
   {
     question: "Why does macOS warn me when I open it?",
-    answer: `This is an early beta that hasn't been through Apple's notarization check yet, so macOS asks you to confirm it once. Only click Open Anyway if you downloaded ${name} from this site or its GitHub page.`,
+    answer: "Apple hasn't checked this beta yet. Only allow a copy you got from this site or our GitHub.",
   },
   {
     question: "Which clips does it work with?",
-    answer: "Synchronized clips, multicam clips, and projects with your recordings stacked in layers. Sync your media in Final Cut Pro first, as you normally would.",
+    answer: "Synchronized clips, multicam clips and stacked layers.",
   },
   {
     question: "Will it ever get a cut wrong?",
-    answer: "Sometimes. It can miss a filler word or cut a real one, so play the new project through before you export. Filler words are found in English.",
+    answer: "Sometimes, so play it through before you export. Filler words are English only.",
   },
 ]
 
@@ -88,6 +79,52 @@ const softwareJsonLd: SoftwareApplication = {
   softwareVersion: app.version,
   downloadUrl: app.downloadUrl,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+}
+
+/* Three stacked layers: lined up at a sync point, marked, then cut together. */
+const ROWS = [
+  { y: 0, fill: "fill-[#6b5cff]" },
+  { y: 34, fill: "fill-[#2f7d6b]" },
+  { y: 68, fill: "fill-bee" },
+]
+const picture = "h-auto w-full max-w-72"
+
+function SyncPicture() {
+  const spans = [[44, 196], [0, 214], [22, 190]]
+  return (
+    <svg viewBox="0 0 240 96" className={picture} aria-hidden="true">
+      {ROWS.map((row, i) => (
+        <rect key={row.y} x={spans[i][0]} y={row.y} width={spans[i][1]} height="28" rx="5" className={row.fill} />
+      ))}
+      <path d="M92 0V96" strokeWidth="3" strokeDasharray="6 5" className="stroke-ink" />
+    </svg>
+  )
+}
+
+function MarkPicture() {
+  return (
+    <svg viewBox="0 0 240 96" className={picture} aria-hidden="true">
+      {ROWS.map((row) => (
+        <g key={row.y}>
+          <rect y={row.y} width="240" height="28" rx="5" className={row.fill} />
+          <path d={`M62 ${row.y}h26v28h-26z`} className="fill-cut-silence" />
+          <path d={`M160 ${row.y}h18v28h-18z`} className="fill-cut-filler" />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+function CutPicture() {
+  return (
+    <svg viewBox="0 0 240 96" className={picture} aria-hidden="true">
+      {ROWS.map((row) =>
+        [[0, 60], [64, 70], [138, 60]].map(([x, width]) => (
+          <rect key={`${row.y}-${x}`} x={x} y={row.y} width={width} height="28" rx="5" className={row.fill} />
+        ))
+      )}
+    </svg>
+  )
 }
 
 const focusRing =
@@ -135,36 +172,33 @@ export default function Home() {
       </div>
 
       <main id="top">
-        <section className="bg-[linear-gradient(to_bottom,var(--bee)_calc(100%-9rem),var(--background)_calc(100%-9rem))]">
-          <div className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 sm:pt-16">
+        <section className="relative bg-bee">
+          <div className="mx-auto max-w-6xl px-5 pt-10 pb-8 sm:px-8 sm:pt-16 sm:pb-12">
             <h1 className="max-w-4xl font-display text-[clamp(2.9rem,8.4vw,6.5rem)] leading-[0.94] font-extrabold tracking-[-0.035em] text-balance">
               Buzz off the pauses, breaths and ums.
             </h1>
             <div className="relative mt-7 sm:mt-9">
               <p className="max-w-xl text-lg leading-relaxed text-pretty sm:text-xl">
-                {name} is a Final Cut Pro extension for talking videos. Drop in a synced
-                project and it cuts the same moments from your camera, screen recording and
-                mic, so everything stays in sync.
+                {name} is a Final Cut Pro extension that cuts them from every synced layer at
+                once, so your whole project stays in sync.
               </p>
               <div className="mt-8 flex flex-col items-start gap-3">
                 <DownloadButton />
-                <p className="max-w-44 text-sm sm:max-w-xs">
-                  Free beta. Needs Apple silicon, macOS {app.macOS} and Final Cut Pro {app.finalCut} or later.
+                <p className="max-w-44 text-sm sm:max-w-none">
+                  Apple silicon, <span className="whitespace-nowrap">macOS {app.macOS}+,</span>{" "}
+                  <span className="whitespace-nowrap">Final Cut Pro {app.finalCut}+</span>
                 </p>
               </div>
             </div>
-            <div className="relative mt-10 sm:mt-14">
-              <Bee
-                preload
-                className="absolute right-0 bottom-full mb-4 w-17 animate-[hover_4s_ease-in-out_infinite] motion-reduce:animate-none sm:right-10 sm:mb-6 sm:w-28 lg:right-16 lg:mb-9 lg:w-48 xl:right-24 xl:mb-10 xl:w-64"
-              />
+            <div className="mt-10 sm:mt-14">
               <TimelineDemo />
             </div>
           </div>
+          <HoneyDrips />
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-          <h2 className={heading}>It takes out the bits you&apos;d cut by hand</h2>
+        <section className="mx-auto max-w-6xl px-5 pt-36 pb-20 sm:px-8 sm:pt-60 sm:pb-28">
+          <h2 className={heading}>It cuts what you&apos;d cut by hand</h2>
           <dl className="mt-12 grid gap-10 md:grid-cols-3">
             {removes.map((item) => (
               <div key={item.title}>
@@ -179,22 +213,20 @@ export default function Home() {
         </section>
 
         <section className="bg-muted">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[2fr_3fr] lg:gap-16">
-            <div>
-              <h2 className={heading}>One cut, every layer</h2>
-              <p className="mt-5 text-lg leading-relaxed text-pretty text-muted-foreground">
-                Sync your media first, then let {name} loose. It listens to your clearest
-                recording and makes each cut across all of them.
-              </p>
-            </div>
-            <dl className="divide-y divide-ink/15 border-y border-ink/15">
-              {layers.map(([layer, result]) => (
-                <div key={layer} className="grid gap-1 py-5 sm:grid-cols-2 sm:gap-6">
-                  <dt className="font-semibold">{layer}</dt>
-                  <dd className="text-muted-foreground">{result}</dd>
-                </div>
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+            <h2 className={heading}>One cut, every layer</h2>
+            <ol className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
+              {steps.map((step) => (
+                <li key={step.title}>
+                  {step.picture}
+                  <h3 className="mt-6 font-display text-2xl font-bold">{step.title}</h3>
+                  <p className="mt-2 leading-relaxed text-pretty text-muted-foreground">{step.text}</p>
+                </li>
               ))}
-            </dl>
+            </ol>
+            <p className="mt-12 text-pretty text-muted-foreground">
+              Titles are shortened, never split. Clips with the Music or Effects role play on.
+            </p>
           </div>
         </section>
 
@@ -215,11 +247,7 @@ export default function Home() {
               ))}
             </ol>
             <p className="mt-12 text-white/75">
-              Stuck?{" "}
-              <a href={app.guideUrl} className="rounded-sm text-bee underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-bee">
-                Read the full install guide
-              </a>
-              .
+              Stuck? The full guide is in your download.
             </p>
           </div>
         </section>
@@ -241,29 +269,25 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-bee">
+        <section className="relative bg-bee">
           <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-16 sm:px-8 sm:py-20 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-center gap-6 sm:gap-10">
-              <Bee className="w-20 shrink-0 sm:w-28" />
-              <h2 className={`${heading} max-w-md`}>Give your next video a buzzcut</h2>
-            </div>
+            <h2 className={`${heading} max-w-md`}>Give your next video a buzzcut</h2>
             <DownloadButton />
           </div>
+          <HoneyDrips />
         </section>
       </main>
 
-      <footer className="bg-ink text-sm text-white/70">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
-            <BrandLogo className="size-10" />
-            <p className="max-w-md text-pretty">
-              {name} isn&apos;t affiliated with Apple. Final Cut Pro, Mac and macOS are trademarks of Apple Inc.
-            </p>
-          </div>
-          <ul className="flex gap-6">
-            <li><a href={app.repoUrl} className="rounded-sm underline-offset-4 outline-none hover:text-white hover:underline focus-visible:ring-3 focus-visible:ring-bee">GitHub</a></li>
-            <li><a href={app.issuesUrl} className="rounded-sm underline-offset-4 outline-none hover:text-white hover:underline focus-visible:ring-3 focus-visible:ring-bee">Report a problem</a></li>
-          </ul>
+      <footer className="overflow-hidden bg-ink px-5 pt-40 pb-8 text-white/70 sm:px-8 sm:pt-64 sm:pb-12">
+        <ul className="mx-auto flex max-w-[110rem] gap-6">
+          <li><a href={app.repoUrl} className="rounded-sm underline-offset-4 outline-none hover:text-white hover:underline focus-visible:ring-3 focus-visible:ring-bee">GitHub</a></li>
+          <li><a href={app.issuesUrl} className="rounded-sm underline-offset-4 outline-none hover:text-white hover:underline focus-visible:ring-3 focus-visible:ring-bee">Report a problem</a></li>
+        </ul>
+        <div aria-hidden="true" className="@container mx-auto mt-10 max-w-[110rem] sm:mt-14">
+          <p className="flex items-baseline justify-between font-display text-[19.6cqw] leading-[0.75] font-extrabold tracking-[-0.04em] text-bee uppercase">
+            {name}
+            <Bee on="black" className="w-[0.66em]" />
+          </p>
         </div>
       </footer>
     </>
