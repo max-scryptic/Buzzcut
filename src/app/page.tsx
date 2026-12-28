@@ -116,7 +116,7 @@ export default function Home() {
           <HoneyDrips seed={270} />
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 pt-36 pb-28 sm:px-8 sm:pt-52 sm:pb-40">
+        <section className="mx-auto max-w-6xl px-5 pt-36 pb-14 sm:px-8 sm:pt-52 sm:pb-20">
           <h2 className={heading}>It cuts what you&apos;d cut by hand</h2>
           <dl className="mt-9 grid gap-10 md:grid-cols-3">
             {removes.map((item) => (
@@ -132,8 +132,8 @@ export default function Home() {
         </section>
 
         <section id="install" className="relative bg-ink text-white">
-          <HoneycombEdge seed={19} honey className="text-ink" />
-          <div className="mx-auto max-w-6xl px-5 pt-10 pb-28 sm:px-8 sm:pt-12 sm:pb-40">
+          <HoneycombEdge className="text-ink" />
+          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
             <h2 className={heading}>Up and buzzing in four steps</h2>
             <ol className="mt-9 grid gap-x-12 gap-y-10 md:grid-cols-2">
               {install.map((step, i) => (
@@ -152,8 +152,8 @@ export default function Home() {
         </section>
 
         <section id="questions" className="relative">
-          <HoneycombEdge seed={83} honey className="text-background" />
-          <div className="mx-auto max-w-3xl px-5 pt-10 pb-28 sm:px-8 sm:pt-12 sm:pb-40">
+          <HoneycombEdge className="text-background" />
+          <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
             <h2 className={heading}>Questions</h2>
             <div className="mt-10 divide-y divide-ink/15 border-y border-ink/15">
               {faqs.map((faq) => (
@@ -172,8 +172,8 @@ export default function Home() {
         </section>
 
         <section className="relative bg-bee">
-          <HoneycombEdge seed={151} className="text-bee" />
-          <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-16 md:flex-row md:items-center md:justify-between">
+          <HoneycombEdge className="text-bee" />
+          <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-14 sm:px-8 sm:py-16 md:flex-row md:items-center md:justify-between">
             <h2 className={`${heading} max-w-md`}>Give your next video a buzzcut</h2>
             <DownloadButton />
           </div>
@@ -181,9 +181,10 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="overflow-hidden bg-ink px-3 pt-36 pb-3 sm:px-5 sm:pt-52 sm:pb-5">
-        {/* The box hugs the letters, so the word runs the full width at any size. */}
-        <svg viewBox="6.9 0 369.6 67.9" aria-hidden="true" className="w-full fill-bee font-display text-[100px] font-extrabold tracking-[-0.035em]">
+      {/* The shadow covers the part of a pixel that can be left under the footer. */}
+      <footer className="overflow-hidden bg-ink px-3 pt-36 shadow-[0_2px_0_var(--color-ink)] sm:px-5 sm:pt-52">
+        {/* The box hugs the sides of the letters and stops halfway down, so the page ends mid-word. */}
+        <svg viewBox="6.9 0 369.6 34" aria-hidden="true" className="block w-full overflow-hidden fill-bee font-display text-[100px] font-extrabold tracking-[-0.035em]">
           <text y="66.2">{name}</text>
         </svg>
       </footer>
