@@ -17,17 +17,17 @@ enum Media {
         used += 1
       } catch { failure = error }
     }
-    if used == 0 { throw failure ?? BreathlessError("There’s no audio in this clip to listen to.") }
+    if used == 0 { throw failure ?? BuzzcutError("There’s no audio in this clip to listen to.") }
     return out
   }
 
   static func read(_ url: URL, from: Double, for span: Double) async throws -> [Float] {
     guard FileManager.default.isReadableFile(atPath: url.path) else {
-      throw BreathlessError("Can’t open “\(url.lastPathComponent)”. If it’s on an external drive, check that it’s connected.")
+      throw BuzzcutError("Can’t open “\(url.lastPathComponent)”. If it’s on an external drive, check that it’s connected.")
     }
     let asset = AVURLAsset(url: url, options: [AVURLAssetPreferPreciseDurationAndTimingKey: true])
     let tracks = try await asset.loadTracks(withMediaType: .audio)
-    guard !tracks.isEmpty else { throw BreathlessError("“\(url.lastPathComponent)” has no audio.") }
+    guard !tracks.isEmpty else { throw BuzzcutError("“\(url.lastPathComponent)” has no audio.") }
     let rate = Double(AudioFeatures.rate), n = Int((span * rate).rounded(.up))
     var out = [Float](repeating: 0, count: n), used: Float = 0
     for t in tracks {
@@ -50,7 +50,7 @@ enum Media {
       }
       if reader.status == .completed { used += 1 }
     }
-    guard used > 0 else { throw BreathlessError("Couldn’t read the audio in “\(url.lastPathComponent)”.") }
+    guard used > 0 else { throw BuzzcutError("Couldn’t read the audio in “\(url.lastPathComponent)”.") }
     return used > 1 ? out.map { $0 / used } : out
   }
 
@@ -73,7 +73,7 @@ enum Media {
     let asset = AVURLAsset(url: url, options: [AVURLAssetPreferPreciseDurationAndTimingKey: true])
     let seconds = try await asset.load(.duration).seconds
     let audio = try await asset.loadTracks(withMediaType: .audio)
-    guard let a = audio.first else { throw BreathlessError("“\(url.lastPathComponent)” has no audio to listen to.") }
+    guard let a = audio.first else { throw BuzzcutError("“\(url.lastPathComponent)” has no audio to listen to.") }
     let desc = try await a.load(.formatDescriptions).first
     let asbd = desc.flatMap { CMAudioFormatDescriptionGetStreamBasicDescription($0)?.pointee }
     var frame = Rational(1, 30), start = Rational.zero
@@ -102,7 +102,7 @@ enum Media {
     let res = XMLElement(name: "resources"); res.addChild(format); res.addChild(e)
     let clip = XMLElement(name: "asset-clip"); clip["ref"] = "r2"; clip["name"] = e["name"]; clip["start"] = start.fcpxml; clip["duration"] = length.fcpxml
     clip["format"] = "r1"; clip["audioRole"] = "dialogue"
-    let event = XMLElement(name: "event"); event["name"] = "Breathless"; event.addChild(clip)
+    let event = XMLElement(name: "event"); event["name"] = "Buzzcut"; event.addChild(clip)
     let root = XMLElement(name: "fcpxml"); root["version"] = "1.11"; root.addChild(res); root.addChild(event)
     return XMLDocument(rootElement: root).xmlString
   }

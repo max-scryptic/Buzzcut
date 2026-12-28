@@ -22,7 +22,7 @@ public final class Session: @unchecked Sendable {
     progress(.reading)
     let t = try Timeline(fcpxml: fcpxml)
     let sources = t.audioSources()
-    guard !sources.isEmpty else { throw BreathlessError("There’s no audio in this clip to listen to.") }
+    guard !sources.isEmpty else { throw BuzzcutError("There’s no audio in this clip to listen to.") }
     var tracks: [(name: String, samples: [Float], voice: Detector.Voice)] = [], failure: Error?
     for s in sources {
       do { let x = try await Media.render(s.segments, duration: t.duration.seconds); tracks.append((s.name, x, Detector.voice(in: x))) }
@@ -34,7 +34,7 @@ public final class Session: @unchecked Sendable {
     let best = tracks.filter { $0.voice.amount >= most * 0.6 }.max { $0.voice.clarity < $1.voice.clarity }!
     let x = best.samples
     progress(.transcribing)
-    let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("breathless-\(UUID().uuidString).wav")
+    let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("buzzcut-\(UUID().uuidString).wav")
     defer { try? FileManager.default.removeItem(at: tmp) }
     var words: [Word] = [], note: String?
     do { try Media.writeWAV(x, to: tmp); words = try await Transcriber.words(in: tmp) }
@@ -55,7 +55,7 @@ public final class Session: @unchecked Sendable {
   }
 
   public static func wav(_ x: [Float]) throws -> Data {
-    let u = FileManager.default.temporaryDirectory.appendingPathComponent("breathless-\(UUID().uuidString).wav")
+    let u = FileManager.default.temporaryDirectory.appendingPathComponent("buzzcut-\(UUID().uuidString).wav")
     defer { try? FileManager.default.removeItem(at: u) }
     try Media.writeWAV(x, to: u)
     return try Data(contentsOf: u)

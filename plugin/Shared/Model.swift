@@ -1,5 +1,5 @@
 import AVFoundation
-import BreathlessCore
+import BuzzcutCore
 import SwiftUI
 
 @MainActor @Observable final class Model: NSObject {

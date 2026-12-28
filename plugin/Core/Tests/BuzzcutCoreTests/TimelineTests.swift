@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import BreathlessCore
+@testable import BuzzcutCore
 
 let head = """
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE fcpxml><fcpxml version="1.13"><resources>

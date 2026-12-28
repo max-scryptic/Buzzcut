@@ -1,4 +1,4 @@
-import BreathlessCore
+import BuzzcutCore
 import SwiftUI
 
 extension Kind {
@@ -25,19 +25,19 @@ struct PanelView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity).padding(20)
     .background(Color(white: 0.12))
-    .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color.accentColor, lineWidth: model.hovering ? 3 : 0).padding(6) }
+    .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color.bee, lineWidth: model.hovering ? 3 : 0).padding(6) }
     .overlay { DropTarget(model: model) }
     .preferredColorScheme(.dark)
   }
 
   private var drop: some View {
     VStack(spacing: 12) {
-      Image(systemName: "waveform.badge.minus").font(.system(size: 44, weight: .light)).foregroundStyle(.secondary)
+      Bee().frame(width: 104, height: 87)
       Text("Drop a clip or project here").font(.title2.weight(.semibold))
       Text("Empty space, breaths and filler words come out of every synced layer at once, and a new project appears in Final Cut. Your original isn’t changed.")
         .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 360)
       if !inFinalCut {
-        Text("To use this inside Final Cut, choose Window > Extensions > Breathless.").font(.callout).foregroundStyle(.secondary).padding(.top, 10)
+        Text("To use this inside Final Cut, choose Window > Extensions > Buzzcut.").font(.callout).foregroundStyle(.secondary).padding(.top, 10)
       }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -66,7 +66,7 @@ struct PanelView: View {
             .pickerStyle(.segmented).fixedSize()
           Spacer()
           Button(model.playing ? "Stop" : "Listen", systemImage: model.playing ? "stop.fill" : "play.fill") { model.togglePlay() }
-          if !model.sent && !a.cuts.isEmpty { Button("Send to Final Cut") { Task { await model.send() } }.buttonStyle(.borderedProminent) }
+          if !model.sent && !a.cuts.isEmpty { Button { Task { await model.send() } } label: { Text("Send to Final Cut").foregroundStyle(Color.beeInk) }.buttonStyle(.borderedProminent).tint(.bee) }
         }
         Text(model.status.isEmpty ? "Drop another clip any time." : model.status).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
       }

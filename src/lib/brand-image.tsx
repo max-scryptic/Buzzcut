@@ -1,4 +1,4 @@
-import { BRAND_MARK_PATHS } from "@/components/brand-logo"
+import { Bee } from "@/components/brand-logo"
 import { siteConfig } from "@/lib/site"
 
 /*
@@ -13,32 +13,21 @@ export function BrandTile({
   size: number
   radius?: number
 }) {
+  const width = Math.round(size * 0.76)
+
   return (
     <div
       style={{
         width: size,
         height: size,
         borderRadius: radius,
-        background: siteConfig.colors.primary,
+        background: siteConfig.colors.brand,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
       }}
     >
-      <svg
-        width={size * 0.6}
-        height={size * 0.6}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke={siteConfig.colors.primaryForeground}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {BRAND_MARK_PATHS.map((d) => (
-          <path key={d} d={d} />
-        ))}
-      </svg>
+      <Bee width={width} height={Math.round((width * 350) / 420)} />
     </div>
   )
 }

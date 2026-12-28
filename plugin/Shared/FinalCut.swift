@@ -1,5 +1,5 @@
 import AppKit
-import BreathlessCore
+import BuzzcutCore
 
 /// Getting clips out of Final Cut and projects back in.
 enum FinalCut {
@@ -21,8 +21,8 @@ enum FinalCut {
   }
 
   @MainActor static func send(_ xml: String, name: String) async throws {
-    guard let app = appURL else { throw BreathlessError("Final Cut Pro isn’t installed on this Mac.") }
-    let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Breathless", isDirectory: true)
+    guard let app = appURL else { throw BuzzcutError("Final Cut Pro isn’t installed on this Mac.") }
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Buzzcut", isDirectory: true)
     try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     let safe = name.replacingOccurrences(of: "/", with: "-").replacingOccurrences(of: ":", with: "-")
     let url = dir.appendingPathComponent("\(safe).fcpxml")

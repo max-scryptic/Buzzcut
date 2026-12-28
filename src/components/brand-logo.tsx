@@ -1,48 +1,62 @@
 import { cn } from "cn"
 
-/*
- * Placeholder product mark, drawn inline rather than loaded as an image so it
- * takes its colours from the theme tokens and follows the app into dark mode
- * without a second asset. Swap the paths below (and the name in
- * src/lib/site.ts) for the real brand when there is one. The favicon, app
- * icons and Open Graph image are drawn from the same paths, so they follow.
- */
+import { BEE_ANTENNAE, BEE_BARS, BEE_VIEWBOX, BEE_WINGS } from "@/lib/bee"
 
-// 24x24 viewBox, stroked rather than filled.
-export const BRAND_MARK_PATHS = [
-  "M12 3 3 7.5l9 4.5 9-4.5L12 3Z",
-  "M3 16.5 12 21l9-4.5",
-  "M3 12l9 4.5 9-4.5",
-]
-
-type BrandLogoProps = {
+type BeeProps = {
+  /** Body, head and antennae. */
+  ink?: string
+  wing?: string
+  eye?: string
   className?: string
+  width?: number
+  height?: number
 }
 
-export function BrandLogo({ className }: BrandLogoProps) {
+/** The bee on its own. Plain SVG attributes, so next/og can render it too. */
+export function Bee({
+  ink = "#141210",
+  wing = "#ffffff",
+  eye = "#ffc800",
+  ...size
+}: BeeProps) {
+  return (
+    <svg viewBox={BEE_VIEWBOX} fill="none" aria-hidden="true" {...size}>
+      {BEE_WINGS.map(({ rotate, ...wingShape }) => (
+        <ellipse
+          key={wingShape.cx}
+          {...wingShape}
+          transform={`rotate(${rotate} ${wingShape.cx} ${wingShape.cy})`}
+          fill={wing}
+        />
+      ))}
+      {BEE_BARS.map((bar) => (
+        <rect
+          key={bar.x}
+          x={bar.x}
+          y={304 - bar.height / 2}
+          width={40}
+          height={bar.height}
+          rx={20}
+          fill={ink}
+        />
+      ))}
+      <circle cx={430} cy={292} r={43} fill={ink} />
+      <circle cx={444} cy={281} r={8.5} fill={eye} />
+      <path d={BEE_ANTENNAE} stroke={ink} strokeWidth={13} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/** The app icon: the bee on its yellow tile. */
+export function BrandLogo({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex aspect-square shrink-0 items-center justify-center rounded-lg bg-primary",
+        "flex aspect-square shrink-0 items-center justify-center rounded-[22%] bg-bee",
         className
       )}
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        // Roughly 60% of the tile, so the clear space around the mark survives
-        // at the smallest size this is used at.
-        className="size-[60%] text-primary-foreground"
-        aria-hidden="true"
-      >
-        {BRAND_MARK_PATHS.map((d) => (
-          <path key={d} d={d} />
-        ))}
-      </svg>
+      <Bee className="w-[76%]" />
     </div>
   )
 }

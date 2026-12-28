@@ -1,134 +1,35 @@
-# base-repo-3
+<p align="center"><img src="docs/icon.png" width="128" alt="Buzzcut app icon: a bee with a waveform for a body"></p>
 
-Next.js 16 app starter with [Base UI](https://base-ui.com) as the only UI primitive layer, styled with Tailwind CSS v4.
+# Buzzcut
 
-## Getting started
+Buzzcut is a free Final Cut Pro extension that cuts the pauses, breaths and filler words out of talking videos. It makes the same cuts on every synced layer, so your camera, screen recording and microphone stay in sync, and sends back a new project you can keep editing.
 
-```bash
-npm install
-npm run dev
-```
+**[Download Buzzcut for Mac](https://github.com/max-scryptic/Buzzcut/releases/latest/download/Buzzcut.zip)** (beta)
 
-Open [http://localhost:3000](http://localhost:3000).
+Needs a Mac with Apple silicon, macOS 26.6 or later, and Final Cut Pro 13 or later.
 
-| Script                     | What it does                          |
-| -------------------------- | ------------------------------------- |
-| `npm run dev`              | Start the dev server                  |
-| `npm run build`            | Production build, then the SEO check  |
-| `npm run lint`             | ESLint                                |
-| `npm run check:em-dashes`  | Fail if any source file has an em dash |
-| `npm run check:seo`        | Re-run the SEO check on the last build |
+## Install
 
-## Layout
+1. Unzip the download and drag **Buzzcut** into **Applications**.
+2. Open it. macOS will say it can't check the app, because this beta isn't notarized by Apple yet. Click **Done**.
+3. In **System Settings > Privacy & Security**, find the message about Buzzcut and click **Open Anyway**.
+4. Quit and reopen Final Cut Pro, then choose **Window > Extensions > Buzzcut**.
 
-```
-src/
-  app/                  Routes: / , /login , /signup
-    globals.css         Theme tokens (light + .dark) and Tailwind setup
-    robots.ts           robots.txt, sitemap.xml, manifest, llms.txt, icons and the
-    sitemap.ts            Open Graph image are all generated from src/lib (see
-    manifest.ts           "SEO and AEO" below)
-    llms.txt/route.ts
-    icon.tsx, apple-icon.tsx, opengraph-image.tsx
-    not-found.tsx       Branded 404 (replaces Next's default and its "404: ..." title)
-  components/
-    ui/                 Generic widgets built on @base-ui/react (Button, Card, Field, Input, Label, Separator)
-    brand-logo.tsx      Placeholder mark (also drawn into the favicon and share image)
-    json-ld.tsx         Safe JSON-LD <script> + per-page WebPage/Breadcrumb graph
-    login-form.tsx      Shared login / signup card
-    em-dash-guard.tsx   Dev guard against em dashes in rendered text
-  lib/
-    site.ts             Brand facts, site URL, indexability
-    seo.ts              Page registry + createMetadata()
-    structured-data.ts  schema.org builders (Organization, WebSite, WebPage, FAQ, Article, ...)
-    em-dash.ts          Em dash helpers used by the guard and the check script
-```
+## Use
 
-## UI conventions
+1. Sync your media in Final Cut Pro as usual.
+2. Click the project or clip once in the browser, then drag it onto the Buzzcut panel.
+3. Open the new "Tightened" project and play it through. Drag the edge of any cut to bring something back.
 
-- **Base UI is the primitive layer.** Widgets in `src/components/ui` wrap `@base-ui/react`. Don't add Radix or another headless library next to it.
-- **Feature code imports from `@/components/ui/*`**, never from `@base-ui/react` directly, so a widget can be restyled or swapped in one place.
-- **Style with theme tokens** (`bg-background`, `text-muted-foreground`, `border-border`, ...) from `globals.css` rather than raw colours, so light and dark mode keep working.
-- **One class helper:** `import { cn } from "cn"`.
-- **Composition uses `render`, not `asChild`:** `<Button nativeButton={false} render={<Link href="/login" />}>Login</Button>`.
+Your original project isn't changed, and your footage never leaves your Mac.
 
-## Adding widgets
+The [full guide](plugin/INSTALL.md) covers what happens to titles, music and transitions, what to do if something goes wrong, and how to remove it.
 
-`components.json` is set to the `base-nova` style, so the shadcn CLI installs the Base UI version of each component:
+## What's in here
 
-```bash
-npx shadcn@latest add dialog select tabs
-```
+- [`plugin/`](plugin): the Mac app and Final Cut Pro extension, in Swift
+- `src/`: the website, in Next.js ([notes](docs/website.md))
 
-Other UI packs that publish a shadcn-compatible registry can be installed the same way, by namespace or by URL:
+Found a problem? [Open an issue](https://github.com/max-scryptic/Buzzcut/issues).
 
-```bash
-npx shadcn@latest add @<registry>/<item>
-npx shadcn@latest add https://example.com/r/<item>.json
-```
-
-Before adding from another pack, check that it targets Base UI. A Radix-based item brings `radix-ui` back as a dependency.
-
-To try a different look for the built-in widgets, change `style` in `components.json` to another `base-*` style (for example `base-vega`, `base-maia`, `base-lyra`, `base-mira`) and reinstall them with `npx shadcn@latest add <names> --overwrite`.
-
-## SEO and AEO
-
-Search engine (SEO) and answer engine (AEO: ChatGPT, Claude, Perplexity, Google AI Overviews) requirements are built in. What you configure:
-
-1. **`src/lib/site.ts`**: name, one-sentence description, locale, brand colours, Twitter/X handle and every official profile URL (`sameAs`).
-2. **`src/components/brand-logo.tsx`**: the mark. The favicon, app icons and share image are drawn from it.
-3. **Environment** (see `.env.example`): `NEXT_PUBLIC_SITE_URL` for non-Vercel hosts, and the search console verification tokens.
-4. **`pages` in `src/lib/seo.ts`**: one entry per public route.
-
-What you get, all derived from those:
-
-| Concern | Where | Notes |
-| --- | --- | --- |
-| Title, description, canonical | `createMetadata()`, `pageTitle()`, `searchTitle()` | Titles are pipe-delimited, most specific first: `Login \| Brand`, `Invoice 42 \| Billing \| Brand`. Colons and dashes as separators fail lint and are rewritten at runtime. Full titles are 15 to 70 characters, descriptions 120 to 160; the registry fails the build otherwise. Canonical is absolute via `metadataBase`. |
-| Search engine rules | `scripts/check-seo.mjs` | Runs after `npm run build` on the prerendered HTML: lengths, one `<h1>`, no skipped heading levels, `alt` on images, crawlable links, canonicals, JSON-LD, sitemap `<lastmod>`. HTML over 125 KB is a warning only. See the Bing section of `AGENTS.md`. |
-| Open Graph + Twitter/X cards | `createMetadata()`, `opengraph-image.tsx` | 1200x630 generated card on every page, `summary_large_image`. |
-| Robots meta | `robotsFor()` | `max-snippet:-1`, `max-image-preview:large` so AI Overviews and rich results can quote freely. |
-| `robots.txt` | `src/app/robots.ts` | Allows all crawlers, names AI search and AI training bots explicitly (`ALLOW_AI_TRAINING` toggles training only). |
-| `sitemap.xml` | `src/app/sitemap.ts` | From the page registry. Every indexable page needs a `lastModified`: the date its content last changed, never the build time. |
-| `llms.txt` | `src/app/llms.txt/route.ts` | [llmstxt.org](https://llmstxt.org) map of the site for AI agents, from the same registry. |
-| Structured data | `src/lib/structured-data.ts` | Organization + WebSite site-wide, WebPage + BreadcrumbList per page, linked by `@id`. FAQPage and Article builders ready to use. |
-| Favicon, app icons, manifest | `icon.tsx`, `apple-icon.tsx`, `manifest.ts` | 192px favicon (Google wants a multiple of 48px), `/favicon.ico` rewritten to it. |
-| Search console verification | `GOOGLE_`, `BING_`, `YANDEX_SITE_VERIFICATION` | Rendered as meta tags when set. |
-| Preview deployments | `isIndexable` | Anything but Vercel production (or a non-Vercel production build) sends `noindex` in meta, `X-Robots-Tag` and `robots.txt`. |
-
-### Adding a page
-
-```ts
-// src/lib/seo.ts
-pricing: {
-  path: "/pricing",
-  title: "Pricing",
-  description: "Acme plans start free; paid plans add ... Compare features and limits.",
-  lastModified: "2026-11-25",
-},
-```
-
-```tsx
-// src/app/pricing/page.tsx
-export const metadata = createMetadata(pages.pricing)
-
-export default function PricingPage() {
-  return (
-    <main>
-      <PageJsonLd page={pages.pricing} nodes={[faqJsonLd(pages.pricing, faqs)]} />
-      ...
-    </main>
-  )
-}
-```
-
-Titles from data (`generateMetadata` for a post or record) go through `searchTitle()`, which pipe-delimits like `pageTitle()` and keeps the result within 70 characters: `title: { absolute: searchTitle(post.title, "Blog") }`. A registry title that is too long fails the build instead; give the entry a shorter `searchTitle`.
-
-Pages behind auth, or otherwise not worth a search result, get `noIndex: true`: they drop out of the sitemap and `llms.txt` and send `noindex, follow`.
-
-### After launch (outside the code)
-
-- Verify the domain in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters) (ChatGPT search and Copilot draw on Bing's index), and submit `/sitemap.xml` to both.
-- Check a page in the [Rich Results Test](https://search.google.com/test/rich-results) and a share link in the X and LinkedIn post inspectors.
-- Keep the brand name, description and `sameAs` profiles identical everywhere the brand appears; answer engines reconcile entities across sources.
-- Write answer-first copy: one `<h1>` per page, a direct answer under each heading, question-style headings and visible FAQs where people actually ask questions.
+Buzzcut isn't affiliated with Apple. Final Cut Pro, Mac and macOS are trademarks of Apple Inc.

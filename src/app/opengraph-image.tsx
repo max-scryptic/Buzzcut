@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-import { BrandTile } from "@/lib/brand-image"
+import { Bee } from "@/components/brand-logo"
 import { shareImage } from "@/lib/seo"
 import { siteConfig } from "@/lib/site"
 
@@ -26,21 +26,23 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: colors.muted,
+          background: colors.brand,
           color: colors.primary,
         }}
       >
-        <BrandTile size={112} />
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 80, fontWeight: 600, letterSpacing: -2 }}>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 40 }}>
+          <Bee width={300} height={250} />
+          <div style={{ fontSize: 150, lineHeight: 1, letterSpacing: -7 }}>
             {siteConfig.name}
           </div>
+        </div>
+        <div style={{ display: "flex" }}>
           <div
             style={{
-              fontSize: 36,
+              fontSize: 40,
               lineHeight: 1.35,
-              color: colors.mutedForeground,
-              maxWidth: 960,
+              color: colors.primary,
+              maxWidth: 1000,
             }}
           >
             {siteConfig.description}

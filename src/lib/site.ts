@@ -6,29 +6,36 @@
  */
 
 export const siteConfig = {
-  name: "Acme Inc.",
-  shortName: "Acme",
+  name: "Buzzcut",
+  shortName: "Buzzcut",
   // Used as the default meta description, og:description and the llms.txt
   // summary. Aim for one plain sentence of 120 to 160 characters that says what
   // the product is and who it is for: answer engines quote it verbatim.
   description:
-    "Acme Inc. is a placeholder product description. Replace it with one clear sentence that says what you do and who it is for.",
+    "Buzzcut cuts the pauses, breaths and filler words out of talking videos in Final Cut Pro, and keeps your camera, screen and mic layers in sync.",
   // Optional longer context for llms.txt. Leave empty to omit.
-  summary: "",
-  keywords: [] as string[],
+  summary:
+    "Buzzcut is a free beta Mac app and Final Cut Pro workflow extension. It works on synchronized clips, multicam clips and stacked projects, sends back a new project, and runs entirely on the Mac.",
+  keywords: [
+    "Final Cut Pro extension",
+    "remove filler words",
+    "remove silence",
+    "remove breaths",
+  ] as string[],
   locale: "en_US",
   language: "en",
   // Keep these in step with --background and --primary in globals.css.
   // Generated images cannot read CSS variables and do not understand oklch.
   colors: {
+    brand: "#ffc800",
     background: "#ffffff",
-    primary: "#171717",
-    primaryForeground: "#fafafa",
-    muted: "#f5f5f5",
-    mutedForeground: "#737373",
+    primary: "#141210",
+    primaryForeground: "#ffffff",
+    muted: "#f6f5f2",
+    mutedForeground: "#5f5a52",
   },
   organization: {
-    legalName: "Acme Inc.",
+    legalName: "",
     email: "",
     foundingDate: "",
   },
@@ -38,6 +45,18 @@ export const siteConfig = {
   // Wikipedia, ...). Emitted as schema.org sameAs, which is how search and
   // answer engines tie the brand to one entity.
   sameAs: [] as string[],
+  // The Mac app. release.sh in plugin/ makes the zip; GitHub serves the newest.
+  app: {
+    version: "0.1.0",
+    downloadUrl:
+      "https://github.com/max-scryptic/Buzzcut/releases/latest/download/Buzzcut.zip",
+    repoUrl: "https://github.com/max-scryptic/Buzzcut",
+    guideUrl:
+      "https://github.com/max-scryptic/Buzzcut/blob/main/plugin/INSTALL.md",
+    issuesUrl: "https://github.com/max-scryptic/Buzzcut/issues",
+    macOS: "26.6",
+    finalCut: "13",
+  },
 } as const
 
 function resolveSiteUrl() {

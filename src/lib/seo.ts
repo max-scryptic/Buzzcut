@@ -51,29 +51,13 @@ const home = {
   path: "/",
   title: siteConfig.name,
   description: siteConfig.description,
-  lastModified: "2026-10-07",
+  lastModified: "2026-12-28",
   changeFrequency: "weekly",
   priority: 1,
 } satisfies PageEntry
 
 export const pages = {
   home,
-  signup: {
-    path: "/signup",
-    title: "Sign up",
-    description: `Create your ${siteConfig.name} account with Google in a few clicks. There is no separate password to set up, and you can start straight away.`,
-    lastModified: "2026-11-25",
-    changeFrequency: "yearly",
-    priority: 0.5,
-  },
-  login: {
-    path: "/login",
-    title: "Login",
-    description: `Log in to your ${siteConfig.name} account with Google to pick up where you left off. One click with your Google account, no separate password needed.`,
-    lastModified: "2026-11-25",
-    changeFrequency: "yearly",
-    priority: 0.3,
-  },
 } satisfies Record<string, PageEntry>
 
 export const publicPages: PageEntry[] = Object.values(pages).filter(

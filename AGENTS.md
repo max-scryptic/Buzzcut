@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # SEO and AEO conventions
 
-Search and answer-engine plumbing is already wired up; keep it intact when adding routes. See the "SEO and AEO" section of `README.md` for the full picture.
+Search and answer-engine plumbing is already wired up; keep it intact when adding routes. See the "SEO and AEO" section of `docs/website.md` for the full picture.
 
 - **Every public page is registered in `pages` in `src/lib/seo.ts`** with a title, a 120 to 160 character description and a `lastModified` date. That one entry feeds the page's metadata, `sitemap.xml`, `llms.txt` and JSON-LD. The registry is validated when the module loads, so a bad entry fails `next dev` and `next build` with a list of what to fix.
 - **Page titles are pipe-delimited, most specific first, app name last:** `Acme Inc.` (home), `Login | Acme Inc.`, `Invoice 42 | Billing | Acme Inc.`. Never a colon or a dash as the separator. `createMetadata()` builds this; anywhere else (`generateMetadata`, `not-found.tsx`) use `title: { absolute: pageTitle("Invoice 42", "Billing") }`, which also rewrites colons and dashes in titles that come from data. ESLint rejects authored titles that break the rule.

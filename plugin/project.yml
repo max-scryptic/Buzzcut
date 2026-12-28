@@ -1,6 +1,6 @@
-name: Breathless
-options: { bundleIdPrefix: local.breathless, deploymentTarget: { macOS: "26.0" }, createIntermediateGroups: true }
-packages: { BreathlessCore: { path: Core } }
+name: Buzzcut
+options: { bundleIdPrefix: io.github.max-scryptic, deploymentTarget: { macOS: "26.0" }, createIntermediateGroups: true }
+packages: { BuzzcutCore: { path: Core } }
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -11,28 +11,28 @@ settings:
     DEVELOPMENT_TEAM: JKND3JM2SC
     ARCHS: arm64
 targets:
-  Breathless:
+  Buzzcut:
     type: application
     platform: macOS
-    sources: [App, Shared, { path: Breathless.icns, buildPhase: resources }]
-    dependencies: [{ package: BreathlessCore }, { target: BreathlessPanel }]
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: local.breathless.app } }
+    sources: [App, Shared, { path: Buzzcut.icns, buildPhase: resources }]
+    dependencies: [{ package: BuzzcutCore }, { target: BuzzcutPanel }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: io.github.max-scryptic.buzzcut } }
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Breathless
-        CFBundleIconFile: Breathless
+        CFBundleDisplayName: Buzzcut
+        CFBundleIconFile: Buzzcut
         LSApplicationCategoryType: public.app-category.video
         CFBundleDocumentTypes:
           - { CFBundleTypeName: Media, CFBundleTypeRole: Viewer, LSHandlerRank: None, LSItemContentTypes: [public.movie, public.audio, com.apple.finalcutpro.xml] }
-  BreathlessPanel:
+  BuzzcutPanel:
     type: app-extension
     platform: macOS
     sources: [Panel, Shared]
-    dependencies: [{ package: BreathlessCore }]
+    dependencies: [{ package: BuzzcutCore }]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: local.breathless.app.panel
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.max-scryptic.buzzcut.panel
         CODE_SIGN_ENTITLEMENTS: Panel/Panel.entitlements
         # Final Cut's own copies are used in place, so nothing of Apple's is bundled.
         FRAMEWORK_SEARCH_PATHS: '"/Applications/Final Cut Pro.app/Contents/Frameworks"'
@@ -41,7 +41,7 @@ targets:
     info:
       path: Panel/Info.plist
       properties:
-        CFBundleDisplayName: Breathless
+        CFBundleDisplayName: Buzzcut
         NSExtension:
           NSExtensionPointIdentifier: com.apple.FinalCut.WorkflowExtension
           ProExtensionPrincipalViewControllerClass: PanelController

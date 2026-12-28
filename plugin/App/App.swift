@@ -1,9 +1,9 @@
 import SwiftUI
 
-@main struct BreathlessApp: App {
+@main struct BuzzcutApp: App {
   @State private var model = Model()
   var body: some Scene {
-    Window("Breathless", id: "main") {
+    Window("Buzzcut", id: "main") {
       PanelView(model: model, inFinalCut: false).frame(minWidth: 480, minHeight: 320)
         .onOpenURL { model.take(.file($0)) }
     }

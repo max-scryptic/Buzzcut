@@ -1,9 +1,9 @@
-import BreathlessCore
+import BuzzcutCore
 import Foundation
 
 let args = Array(CommandLine.arguments.dropFirst())
 guard let input = args.first, !input.hasPrefix("-") else {
-  print("usage: breathless <video | audio | .fcpxml> [-o out.fcpxml] [--pace gentle|natural|tight] [--marks] [--words] [--library path.fcpbundle]"); exit(2)
+  print("usage: buzzcut <video | audio | .fcpxml> [-o out.fcpxml] [--pace gentle|natural|tight] [--marks] [--words] [--library path.fcpbundle]"); exit(2)
 }
 func value(_ flag: String) -> String? { args.firstIndex(of: flag).flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil } }
 do {

@@ -1,6 +1,6 @@
 import Foundation
 
-public struct BreathlessError: LocalizedError {
+public struct BuzzcutError: LocalizedError {
   public let errorDescription: String?
   public init(_ m: String) { errorDescription = m }
 }
@@ -23,7 +23,7 @@ public final class Timeline {
 
   public init(fcpxml: String) throws {
     let doc = try XMLDocument(xmlString: fcpxml, options: [.nodePreserveWhitespace, .nodeLoadExternalEntitiesNever])
-    guard let root = doc.rootElement(), root.name == "fcpxml" else { throw BreathlessError("That isn’t a Final Cut clip or project.") }
+    guard let root = doc.rootElement(), root.name == "fcpxml" else { throw BuzzcutError("That isn’t a Final Cut clip or project.") }
     self.root = root
     var res: [String: XMLElement] = [:]
     for e in root.elements(forName: "resources").first?.kids ?? [] { if let id = e["id"] { res[id] = e } }
@@ -43,9 +43,9 @@ public final class Timeline {
       if format == nil || Rational(res[format!]?["frameDuration"]) == nil {
         // Audio-only or variable-rate media has no usable frame size, so use a standard one.
         let f = XMLElement(name: "format")
-        f["id"] = "breathlessFormat"; f["name"] = "FFVideoFormat1080p30"; f["frameDuration"] = "100/3000s"; f["width"] = "1920"; f["height"] = "1080"
+        f["id"] = "buzzcutFormat"; f["name"] = "FFVideoFormat1080p30"; f["frameDuration"] = "100/3000s"; f["width"] = "1920"; f["height"] = "1080"
         root.elements(forName: "resources").first?.insertChild(f, at: 0)
-        format = "breathlessFormat"; res["breathlessFormat"] = f
+        format = "buzzcutFormat"; res["buzzcutFormat"] = f
       }
       let seq = XMLElement(name: "sequence"); seq["format"] = format; seq["tcStart"] = "0s"; seq["tcFormat"] = c["tcFormat"] ?? "NDF"
       let sp = XMLElement(name: "spine")
@@ -53,18 +53,18 @@ public final class Timeline {
       sp.addChild(c); seq.addChild(sp)
       sequence = seq; spine = sp
       resourcesOverride = res
-    } else { throw BreathlessError("Drop a clip or a project from Final Cut’s browser.") }
+    } else { throw BuzzcutError("Drop a clip or a project from Final Cut’s browser.") }
 
     guard let fd = Rational((resourcesOverride ?? res)[sequence["format"] ?? ""]?["frameDuration"]), fd > .zero else {
-      throw BreathlessError("Couldn’t read this project’s frame rate.")
+      throw BuzzcutError("Couldn’t read this project’s frame rate.")
     }
     frame = fd
     let kids = spine.kids.filter { Self.items.contains($0.name ?? "") }
-    guard !kids.isEmpty else { throw BreathlessError("This project is empty.") }
+    guard !kids.isEmpty else { throw BuzzcutError("This project is empty.") }
     base = Rational(kids[0]["offset"]) ?? Rational(sequence["tcStart"]) ?? .zero
     duration = .zero
     duration = kids.reduce(.zero) { $0 + length($1) }
-    guard duration > .zero else { throw BreathlessError("Couldn’t read this clip’s length.") }
+    guard duration > .zero else { throw BuzzcutError("Couldn’t read this clip’s length.") }
   }
   private var resourcesOverride: [String: XMLElement]?
   private func resource(_ id: String?) -> XMLElement? { id.flatMap { (resourcesOverride ?? resources)[$0] } }
@@ -243,7 +243,7 @@ public final class Timeline {
       if let last = gone.last, a - last.b < 2 { gone[gone.count - 1].b = max(b, last.b); gone[gone.count - 1].label += " + " + c.label }
       else { gone.append((a, b, c.label)) }
     }
-    guard total - gone.reduce(0, { $0 + $1.b - $1.a }) > 0 else { throw BreathlessError("That would remove everything, so nothing was changed.") }
+    guard total - gone.reduce(0, { $0 + $1.b - $1.a }) > 0 else { throw BuzzcutError("That would remove everything, so nothing was changed.") }
     let holes = gone.map { (a: frame * $0.a, b: frame * $0.b, label: $0.label) }
 
     /// Where a moment on the old timeline lands on the new one.
@@ -358,7 +358,7 @@ public final class Timeline {
     for k in sequence.kids { seq.addChild(k.name == "spine" ? newSpine : k.copy() as! XMLElement) }
     let title = "\(name) – Tightened"
     let project = XMLElement(name: "project"); project["name"] = title; project.addChild(seq)
-    let event = XMLElement(name: "event"); event["name"] = "Breathless"; event.addChild(project)
+    let event = XMLElement(name: "event"); event["name"] = "Buzzcut"; event.addChild(project)
     let doc = XMLElement(name: "fcpxml"); doc["version"] = root["version"] ?? "1.11"
     let opts = XMLElement(name: "import-options")
     func option(_ k: String, _ v: String) { let o = XMLElement(name: "option"); o["key"] = k; o["value"] = v; opts.addChild(o) }
