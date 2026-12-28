@@ -2,16 +2,16 @@
 
 import { useEffect, useMemo, useRef } from "react"
 
+import { seededRandom } from "@/lib/random"
+
 // Drawing units. Wide enough that no screen sees the ends or a repeat.
 const WIDTH = 5200
 const HEIGHT = 200
 
 type Drip = { x: number; half: number; length: number; delay: number; base: number }
 
-// Seeded, so the server and the browser draw the same honey.
 function pour(seed: number): Drip[] {
-  let n = seed
-  const random = () => (n = (n * 48271) % 2147483647) / 2147483647
+  const random = seededRandom(seed)
   const between = (low: number, high: number) => low + random() * (high - low)
   const drips: Drip[] = []
   let x = -WIDTH / 2

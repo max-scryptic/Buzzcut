@@ -1,6 +1,7 @@
 import type { SoftwareApplication } from "schema-dts"
 
 import { HoneyDrips } from "@/components/honey-drips"
+import { HoneycombEdge } from "@/components/honeycomb-edge"
 import { PageJsonLd } from "@/components/json-ld"
 import { TimelineDemo } from "@/components/timeline-demo"
 import { createMetadata, pages } from "@/lib/seo"
@@ -94,31 +95,28 @@ export default function Home() {
 
       <main>
         <section className="relative bg-bee">
-          <div className="mx-auto max-w-6xl px-5 pt-10 pb-10 sm:px-8 sm:pt-14 sm:pb-14">
-            <h1 className="max-w-4xl font-display text-[clamp(2.9rem,8.4vw,6.5rem)] leading-[0.94] font-extrabold tracking-[-0.035em] text-balance">
-              Buzz off the pauses, breaths and ums.
-            </h1>
-            <div className="relative mt-6 sm:mt-7">
-              <p className="max-w-xl text-lg leading-relaxed text-pretty sm:text-xl">
-                {name} is a Final Cut Pro extension that cuts them from every synced layer at
-                once, so your whole project stays in sync.
-              </p>
-              <div className="mt-6 flex flex-col items-start gap-3">
+          <div className="mx-auto max-w-6xl px-5 pt-8 pb-10 sm:px-8 sm:pb-14 md:pt-12">
+            <TimelineDemo>
+              <div className="flex flex-col items-start">
+                <h1 className="max-w-[7.6em] font-display text-[clamp(2.9rem,12vw,4.5rem)] leading-[0.94] font-extrabold tracking-[-0.035em] text-balance md:text-[min(7vw,5.9rem)]">
+                  Buzz off the pauses, breaths and ums.
+                </h1>
+                <p className="mt-5 mb-6 max-w-xl text-lg leading-relaxed text-pretty lg:text-xl">
+                  {name} is a Final Cut Pro extension that cuts them from every synced layer at
+                  once, so your whole project stays in sync.
+                </p>
                 <DownloadButton />
-                <p className="max-w-48 text-sm sm:max-w-none">
+                <p className="mt-3 text-sm">
                   Requires Apple silicon, <span className="whitespace-nowrap">macOS {app.macOS}+,</span>{" "}
                   <span className="whitespace-nowrap">Final Cut Pro {app.finalCut}+</span>
                 </p>
               </div>
-            </div>
-            <div className="mt-9 sm:mt-10">
-              <TimelineDemo />
-            </div>
+            </TimelineDemo>
           </div>
           <HoneyDrips seed={270} />
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 pt-36 pb-14 sm:px-8 sm:pt-52 sm:pb-20">
+        <section className="mx-auto max-w-6xl px-5 pt-36 pb-28 sm:px-8 sm:pt-52 sm:pb-40">
           <h2 className={heading}>It cuts what you&apos;d cut by hand</h2>
           <dl className="mt-9 grid gap-10 md:grid-cols-3">
             {removes.map((item) => (
@@ -133,8 +131,9 @@ export default function Home() {
           </dl>
         </section>
 
-        <section id="install" className="bg-ink text-white">
-          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+        <section id="install" className="relative bg-ink text-white">
+          <HoneycombEdge seed={19} honey className="text-ink" />
+          <div className="mx-auto max-w-6xl px-5 pt-10 pb-28 sm:px-8 sm:pt-12 sm:pb-40">
             <h2 className={heading}>Up and buzzing in four steps</h2>
             <ol className="mt-9 grid gap-x-12 gap-y-10 md:grid-cols-2">
               {install.map((step, i) => (
@@ -152,25 +151,29 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="questions" className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-          <h2 className={heading}>Questions</h2>
-          <div className="mt-10 divide-y divide-ink/15 border-y border-ink/15">
-            {faqs.map((faq) => (
-              <details key={faq.question} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-sm py-5 text-lg font-semibold outline-none focus-visible:ring-3 focus-visible:ring-bee [&::-webkit-details-marker]:hidden">
-                  {faq.question}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="size-5 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p className="pb-6 leading-relaxed text-pretty text-muted-foreground">{faq.answer}</p>
-              </details>
-            ))}
+        <section id="questions" className="relative">
+          <HoneycombEdge seed={83} honey className="text-background" />
+          <div className="mx-auto max-w-3xl px-5 pt-10 pb-28 sm:px-8 sm:pt-12 sm:pb-40">
+            <h2 className={heading}>Questions</h2>
+            <div className="mt-10 divide-y divide-ink/15 border-y border-ink/15">
+              {faqs.map((faq) => (
+                <details key={faq.question} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-sm py-5 text-lg font-semibold outline-none focus-visible:ring-3 focus-visible:ring-bee [&::-webkit-details-marker]:hidden">
+                    {faq.question}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="size-5 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </summary>
+                  <p className="pb-6 leading-relaxed text-pretty text-muted-foreground">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="relative bg-bee">
-          <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-14 sm:px-8 sm:py-16 md:flex-row md:items-center md:justify-between">
+          <HoneycombEdge seed={151} className="text-bee" />
+          <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-16 md:flex-row md:items-center md:justify-between">
             <h2 className={`${heading} max-w-md`}>Give your next video a buzzcut</h2>
             <DownloadButton />
           </div>
