@@ -33,9 +33,7 @@ struct PanelView: View {
   private var drop: some View {
     VStack(spacing: 12) {
       Mascot().frame(height: 132)
-      Text("Drop a clip or project here").font(.title2.weight(.semibold))
-      Text("Empty space, breaths and filler words come out of every synced layer at once, and a new project appears in Final Cut. Your original isn’t changed.")
-        .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 360)
+      Text("Drag in a clip or project to (buzz)cut").font(.title2.weight(.semibold)).multilineTextAlignment(.center)
       if !inFinalCut {
         Text("To use this inside Final Cut, choose Window > Extensions > Buzzcut.").font(.callout).foregroundStyle(.secondary).padding(.top, 10)
       }
