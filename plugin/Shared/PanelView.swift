@@ -32,7 +32,7 @@ struct PanelView: View {
 
   private var drop: some View {
     VStack(spacing: 12) {
-      Mascot().frame(height: 132)
+      Bee().frame(height: 124)
       Text("Drag in a clip or project to (buzz)cut").font(.title2.weight(.semibold)).multilineTextAlignment(.center)
       if !inFinalCut {
         Text("To use this inside Final Cut, choose Window > Extensions > Buzzcut.").font(.callout).foregroundStyle(.secondary).padding(.top, 10)
@@ -100,8 +100,8 @@ struct Waveform: View {
 }
 
 /// The bee, drawn from the same file as the website's.
-struct Mascot: View {
-  private static let image = Bundle.main.url(forResource: "mascot", withExtension: "svg").flatMap { NSImage(contentsOf: $0) }
+struct Bee: View {
+  private static let image = Bundle.main.url(forResource: "bee-on-black", withExtension: "svg").flatMap { NSImage(contentsOf: $0) }
   var body: some View {
     if let i = Self.image { Image(nsImage: i).resizable().scaledToFit().accessibilityHidden(true) }
   }

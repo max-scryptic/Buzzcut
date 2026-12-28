@@ -145,6 +145,13 @@
   }
 }
 
+/* The bee hanging in the air above the timeline. */
+@keyframes hover {
+  50% {
+    transform: translateY(-3%);
+  }
+}
+
 /* The bee crossing the timeline demo as it makes the cuts. */
 @keyframes bee-pass {
   from {

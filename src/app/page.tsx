@@ -1,6 +1,6 @@
 import type { SoftwareApplication } from "schema-dts"
 
-import { BrandLogo, Mascot } from "@/components/brand-logo"
+import { Bee, BrandLogo } from "@/components/brand-logo"
 import { PageJsonLd } from "@/components/json-ld"
 import { TimelineDemo } from "@/components/timeline-demo"
 import { createMetadata, pages } from "@/lib/seo"
@@ -123,7 +123,7 @@ export default function Home() {
       <div className="-mb-px bg-bee pb-px">
         <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <a href="#top" className={`flex items-center gap-2.5 rounded-md ${focusRing}`}>
-            <Mascot className="w-14" />
+            <Bee className="w-8" />
             <span className="font-display text-2xl font-extrabold tracking-tight">{name}</span>
           </a>
           <nav aria-label="Main" className="flex items-center gap-5 text-sm font-medium sm:gap-7 sm:text-base">
@@ -154,9 +154,9 @@ export default function Home() {
               </div>
             </div>
             <div className="relative mt-10 sm:mt-14">
-              <Mascot
-                priority
-                className="absolute right-0 bottom-full -mb-2 w-32 sm:right-4 sm:-mb-5 sm:w-72 lg:right-8 lg:-mb-8 lg:w-104"
+              <Bee
+                preload
+                className="absolute right-0 bottom-full mb-4 w-17 animate-[hover_4s_ease-in-out_infinite] motion-reduce:animate-none sm:right-10 sm:mb-6 sm:w-28 lg:right-16 lg:mb-9 lg:w-48 xl:right-24 xl:mb-10 xl:w-64"
               />
               <TimelineDemo />
             </div>
@@ -244,7 +244,7 @@ export default function Home() {
         <section className="bg-bee">
           <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-16 sm:px-8 sm:py-20 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-6 sm:gap-10">
-              <Mascot className="w-28 shrink-0 sm:w-44" />
+              <Bee className="w-20 shrink-0 sm:w-28" />
               <h2 className={`${heading} max-w-md`}>Give your next video a buzzcut</h2>
             </div>
             <DownloadButton />

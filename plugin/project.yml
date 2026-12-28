@@ -4,8 +4,8 @@ packages: { BuzzcutCore: { path: Core } }
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.2"
-    CURRENT_PROJECT_VERSION: "3"
+    MARKETING_VERSION: "0.1.3"
+    CURRENT_PROJECT_VERSION: "4"
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: Apple Development
     DEVELOPMENT_TEAM: JKND3JM2SC
@@ -14,7 +14,7 @@ targets:
   Buzzcut:
     type: application
     platform: macOS
-    sources: [App, Shared, { path: Buzzcut.icns, buildPhase: resources }, { path: ../public/brand/mascot.svg, buildPhase: resources }]
+    sources: [App, Shared, { path: Buzzcut.icns, buildPhase: resources }, { path: ../public/brand/bee-on-black.svg, buildPhase: resources }]
     dependencies: [{ package: BuzzcutCore }, { target: BuzzcutPanel }]
     settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: io.github.max-scryptic.buzzcut } }
     info:
@@ -30,7 +30,7 @@ targets:
   BuzzcutPanel:
     type: app-extension
     platform: macOS
-    sources: [Panel, Shared, { path: ../public/brand/mascot.svg, buildPhase: resources }]
+    sources: [Panel, Shared, { path: ../public/brand/bee-on-black.svg, buildPhase: resources }]
     dependencies: [{ package: BuzzcutCore }]
     settings:
       base:

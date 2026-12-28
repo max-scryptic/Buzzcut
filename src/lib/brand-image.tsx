@@ -6,7 +6,7 @@ import { join } from "node:path"
  * image), read from the same files the pages use. These routes are prerendered,
  * so the files are only read during the build.
  */
-const artwork = (file: "icon.svg" | "mascot.svg") =>
+const artwork = (file: "icon.svg" | "bee-on-yellow.svg") =>
   `data:image/svg+xml;base64,${readFileSync(
     join(process.cwd(), "public/brand", file),
   ).toString("base64")}`
@@ -30,14 +30,14 @@ export function BrandTile({
   )
 }
 
-export function BrandMascot({ width }: { width: number }) {
+export function BrandBee({ width }: { width: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- next/og needs a plain img
     <img
-      src={artwork("mascot.svg")}
+      src={artwork("bee-on-yellow.svg")}
       alt=""
       width={width}
-      height={Math.round((width * 456) / 548)}
+      height={Math.round((width * 448) / 348)}
     />
   )
 }

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-import { BrandMascot } from "@/lib/brand-image"
+import { BrandBee } from "@/lib/brand-image"
 import { shareImage } from "@/lib/seo"
 import { siteConfig } from "@/lib/site"
 
@@ -30,8 +30,8 @@ export default function OpengraphImage() {
           color: colors.primary,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 40, marginTop: -24 }}>
-          <BrandMascot width={360} />
+        <div style={{ display: "flex", alignItems: "center", gap: 48, marginTop: -8 }}>
+          <BrandBee width={204} />
           <div style={{ fontSize: 150, lineHeight: 1, letterSpacing: -7 }}>
             {siteConfig.name}
           </div>

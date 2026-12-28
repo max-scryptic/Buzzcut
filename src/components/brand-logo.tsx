@@ -1,27 +1,32 @@
 import Image from "next/image"
 import { cn } from "cn"
 
-/** The bee. Decorative by default: the name or heading beside it says it all. */
-export function Mascot({
+const ARTWORK = {
+  yellow: { src: "/brand/bee-on-yellow.svg", width: 348, height: 448 },
+  timeline: { src: "/brand/bee-outlined.svg", width: 374, height: 474 },
+}
+
+/** The bee, drawn for what it sits on. Decorative: the text beside it says it all. */
+export function Bee({
+  on = "yellow",
+  preload,
   className,
-  priority,
 }: {
+  on?: keyof typeof ARTWORK
+  preload?: boolean
   className?: string
-  priority?: boolean
 }) {
   return (
     <Image
-      src="/brand/mascot.svg"
+      {...ARTWORK[on]}
       alt=""
-      width={548}
-      height={456}
-      preload={priority}
+      preload={preload}
       className={cn("h-auto", className)}
     />
   )
 }
 
-/** The app icon: the bee's face, close up. */
+/** The app icon: the bee on a yellow tile. */
 export function BrandLogo({ className }: { className?: string }) {
   return (
     <Image
