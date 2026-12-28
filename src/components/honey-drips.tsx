@@ -1,21 +1,149 @@
-// One 1440 by 180 stretch of honey that joins up with itself at both ends.
-const HONEY =
-  "M0 0H1440V16H1435Q1411 16 1411 40C1408.3 66 1411 78.5 1411 89A15 15 0 0 1 1381 89C1381 78.5 1383.7 66 1381 35.5Q1381 16 1361.5 16H1361.5Q1342 16 1342 35.5C1339.12 47 1342 38.8 1342 50A16 16 0 0 1 1310 50C1310 38.8 1312.88 47 1310 38Q1310 16 1288 16H1288Q1266 16 1266 38C1260.96 99 1266 122.4 1266 142A28 28 0 0 1 1210 142C1210 122.4 1215.04 99 1210 37Q1210 16 1189 16H1189Q1168 16 1168 37C1164.76 58 1168 57.4 1168 70A18 18 0 0 1 1132 70C1132 57.4 1135.24 58 1132 40Q1132 16 1108 16H1103Q1079 16 1079 40C1074.86 81 1079 94.9 1079 111A23 23 0 0 1 1033 111C1033 94.9 1037.14 81 1033 34.5Q1033 16 1014.5 16H1014.5Q996 16 996 34.5C993.12 43 996 30.8 996 42A16 16 0 0 1 964 42C964 30.8 966.88 43 964 40Q964 16 940 16H923Q899 16 899 40C894.14 93 899 112.1 899 131A27 27 0 0 1 845 131C845 112.1 849.86 93 845 34Q845 16 827 16H827Q809 16 809 34C805.94 56 809 55.1 809 67A17 17 0 0 1 775 67C775 55.1 778.06 56 775 40Q775 16 751 16H735Q711 16 711 40C707.22 76 711 88.3 711 103A21 21 0 0 1 669 103C669 88.3 672.78 76 669 37Q669 16 648 16H648Q627 16 627 37C624.3 45 627 36.5 627 47A15 15 0 0 1 597 47C597 36.5 599.7 45 597 39.5Q597 16 573.5 16H573.5Q550 16 550 39.5C544.6 102 550 125 550 146A30 30 0 0 1 490 146C490 125 495.4 102 490 40Q490 16 466 16H448Q424 16 424 40C420.4 70 424 78 424 92A20 20 0 0 1 384 92C384 78 387.6 70 384 40Q384 16 360 16H359Q335 16 335 40C331.94 53 335 49.1 335 61A17 17 0 0 1 301 61C301 49.1 304.06 53 301 40Q301 16 277 16H276Q252 16 252 40C247.32 89 252 105.8 252 124A26 26 0 0 1 200 124C200 105.8 204.68 89 200 39.5Q200 16 176.5 16H176.5Q153 16 153 39.5C150.3 41 153 28.5 153 39A15 15 0 0 1 123 39C123 28.5 125.7 41 123 36.5Q123 16 102.5 16H102.5Q82 16 82 36.5C78.04 62 82 58.6 82 74A22 22 0 0 1 38 74C38 58.6 41.96 62 38 40Q38 16 14 16H0Z"
+"use client"
+
+import { useEffect, useMemo, useRef } from "react"
+
+// Drawing units. Wide enough that no screen sees the ends or a repeat.
+const WIDTH = 5200
+const HEIGHT = 200
+
+type Drip = { x: number; half: number; length: number; delay: number; base: number }
+
+// Seeded, so the server and the browser draw the same honey.
+function pour(seed: number): Drip[] {
+  let n = seed
+  const random = () => (n = (n * 48271) % 2147483647) / 2147483647
+  const between = (low: number, high: number) => low + random() * (high - low)
+  const drips: Drip[] = []
+  let x = -WIDTH / 2
+
+  while (x < WIDTH / 2) {
+    const size = random()
+    const half = size < 0.5 ? between(8, 15) : size < 0.82 ? between(17, 27) : between(30, 42)
+    const space = random()
+    const gap = space < 0.4 ? between(14, 38) : space < 0.82 ? between(48, 100) : between(120, 200)
+    const run = random()
+    x += gap + half
+    drips.push({
+      x,
+      half,
+      length: Math.max(half * 0.9, 14) + run * (0.3 + 0.7 * run) * 135,
+      delay: between(0, 0.5),
+      base: between(5, 20),
+    })
+    x += half
+  }
+  return drips
+}
+
+/** The honey's outline once it has run `progress` of the way, from 0 to 1. */
+function outline(drips: Drip[], progress: number) {
+  const at = (...points: number[]) => points.map((p) => p.toFixed(1)).join(" ")
+  let base = 12
+  let path = `M${at(-WIDTH / 2, 0)}V${base}`
+
+  drips.forEach((drip, i) => {
+    const { x, half } = drip
+    const before = drips[i - 1]
+    const after = drips[i + 1]
+    const reachLeft = Math.min(before ? (x - half - before.x - before.half) / 2 : 20, 58)
+    const reachRight = Math.min(after ? (after.x - after.half - x - half) / 2 : 20, 58)
+
+    const t = Math.min(Math.max((progress - drip.delay) / (1 - drip.delay), 0), 1)
+    const run = drip.length * (0.14 + 0.86 * t * t * (3 - 2 * t))
+    const top = Math.max(base, drip.base)
+    const tip = top + run
+    // Short drips sag in a soft curve; longer ones grow straight sides, then a
+    // narrow neck above a round tip.
+    const formed = Math.min(run / (half * 2), 1)
+    const pinch = 0.24 * Math.min(Math.max((run / half - 2.4) / 4, 0), 1)
+    const shoulder = top + run * 0.4
+    const bulb = top + run - Math.min(half, run * 0.36)
+    const neck = half * (1 - pinch)
+    const side = half * (0.76 + 0.24 * formed)
+    const lean = (1 - formed) * half * 0.12
+    const sag = (bulb - shoulder) * 0.45
+    const round = (tip - bulb) * 0.55
+
+    path +=
+      `L${at(x - half - reachLeft, base)}` +
+      `C${at(x - neck - reachLeft * 0.3, base, x - neck - lean, shoulder - (shoulder - base) * 0.6, x - neck, shoulder)}` +
+      `C${at(x - neck + lean, shoulder + sag, x - side - lean, bulb - sag, x - side, bulb)}` +
+      `C${at(x - side + lean, bulb + round, x - half * 0.55, tip, x, tip)}` +
+      `C${at(x + half * 0.55, tip, x + side - lean, bulb + round, x + side, bulb)}` +
+      `C${at(x + side + lean, bulb - sag, x + neck - lean, shoulder + sag, x + neck, shoulder)}`
+    base = drip.base
+    path += `C${at(x + neck + lean, shoulder - (shoulder - base) * 0.6, x + neck + reachRight * 0.3, base, x + half + reachRight, base)}`
+  })
+  return `${path}H${WIDTH / 2}V0Z`
+}
 
 /**
- * Honey running off the bottom edge of a yellow section. The parent needs
- * `relative`. Drawn in the page, not loaded as a file, so it can't go missing.
+ * Honey running off the bottom edge of a yellow section as the page scrolls.
+ * The parent needs `relative`; `seed` picks which drips it gets.
  */
-export function HoneyDrips() {
+export function HoneyDrips({ seed }: { seed: number }) {
+  const path = useRef<SVGPathElement>(null)
+  const drips = useMemo(() => pour(seed), [seed])
+
+  useEffect(() => {
+    const element = path.current
+    const svg = element?.ownerSVGElement
+    if (!element || !svg) return
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      element.setAttribute("d", outline(drips, 1))
+      return
+    }
+
+    let shown = 0
+    let frame = 0
+    let last = 0
+
+    // Runs from when the edge comes into view until it is high on the screen,
+    // or as high as the end of the page lets it get.
+    function target() {
+      const view = window.innerHeight
+      const top = svg!.getBoundingClientRect().top
+      const fromStart = top + window.scrollY
+      const start = Math.min(view * 0.95, fromStart)
+      const end = Math.max(view * 0.25, fromStart - (document.documentElement.scrollHeight - view))
+      return { progress: Math.min(Math.max((start - top) / Math.max(start - end, 1), 0), 1), below: top > view }
+    }
+
+    function step(now: number) {
+      const { progress, below } = target()
+      const elapsed = Math.min(now - last, 50)
+      last = now
+      // Honey is slow to follow, and never climbs back up while you can see it.
+      if (below) shown = 0
+      else shown += (Math.max(progress, shown) - shown) * (1 - Math.exp(-elapsed / 260))
+      element!.setAttribute("d", outline(drips, shown))
+      frame = !below && progress - shown > 0.002 ? requestAnimationFrame(step) : 0
+    }
+
+    function wake() {
+      if (frame) return
+      last = performance.now()
+      frame = requestAnimationFrame(step)
+    }
+
+    wake()
+    window.addEventListener("scroll", wake, { passive: true })
+    window.addEventListener("resize", wake)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", wake)
+      window.removeEventListener("resize", wake)
+    }
+  }, [drips])
+
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-full -mt-px h-24 origin-top animate-[ooze_6s_ease-in-out_infinite_alternate] overflow-hidden motion-reduce:animate-none sm:h-36"
-    >
-      <svg viewBox="-1440 0 4320 180" className="absolute left-1/2 h-full w-auto max-w-none -translate-x-1/2 fill-bee">
-        {[-1440, 0, 1440].map((x) => (
-          <path key={x} d={HONEY} transform={`translate(${x} 0)`} />
-        ))}
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full -mt-px h-28 overflow-hidden sm:h-40">
+      <svg
+        viewBox={`${-WIDTH / 2} 0 ${WIDTH} ${HEIGHT}`}
+        className="absolute left-1/2 h-full w-auto max-w-none -translate-x-1/2 fill-bee"
+      >
+        <path ref={path} d={outline(drips, 0)} />
       </svg>
     </div>
   )

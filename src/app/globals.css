@@ -176,10 +176,3 @@
     transform: translateX(100%);
   }
 }
-
-/* Honey slowly stretching downwards. */
-@keyframes ooze {
-  from {
-    transform: scaleY(0.86);
-  }
-}

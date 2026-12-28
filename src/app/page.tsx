@@ -17,24 +17,6 @@ const removes = [
   { title: "Filler words", swatch: "bg-cut-filler", text: "Um, uh, er and hmm." },
 ]
 
-const steps = [
-  {
-    title: "Sync your media",
-    text: "A synced clip, a multicam clip or stacked layers.",
-    picture: <SyncPicture />,
-  },
-  {
-    title: `Drop it into ${name}`,
-    text: "It listens, then marks what to cut.",
-    picture: <MarkPicture />,
-  },
-  {
-    title: "Every layer is cut together",
-    text: "Same points, all the way down the stack.",
-    picture: <CutPicture />,
-  },
-]
-
 const install = [
   { title: "Move it to Applications", text: `Unzip the download and drag ${name} in.` },
   {
@@ -80,52 +62,6 @@ const softwareJsonLd: SoftwareApplication = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 }
 
-/* Three stacked layers: lined up at a sync point, marked, then cut together. */
-const ROWS = [
-  { y: 0, fill: "fill-[#6b5cff]" },
-  { y: 34, fill: "fill-[#2f7d6b]" },
-  { y: 68, fill: "fill-bee" },
-]
-const picture = "h-auto w-full max-w-72"
-
-function SyncPicture() {
-  const spans = [[44, 196], [0, 214], [22, 190]]
-  return (
-    <svg viewBox="0 0 240 96" className={picture} aria-hidden="true">
-      {ROWS.map((row, i) => (
-        <rect key={row.y} x={spans[i][0]} y={row.y} width={spans[i][1]} height="28" rx="5" className={row.fill} />
-      ))}
-      <path d="M92 0V96" strokeWidth="3" strokeDasharray="6 5" className="stroke-ink" />
-    </svg>
-  )
-}
-
-function MarkPicture() {
-  return (
-    <svg viewBox="0 0 240 96" className={picture} aria-hidden="true">
-      {ROWS.map((row) => (
-        <g key={row.y}>
-          <rect y={row.y} width="240" height="28" rx="5" className={row.fill} />
-          <path d={`M62 ${row.y}h26v28h-26z`} className="fill-cut-silence" />
-          <path d={`M160 ${row.y}h18v28h-18z`} className="fill-cut-filler" />
-        </g>
-      ))}
-    </svg>
-  )
-}
-
-function CutPicture() {
-  return (
-    <svg viewBox="0 0 240 96" className={picture} aria-hidden="true">
-      {ROWS.map((row) =>
-        [[0, 60], [64, 70], [138, 60]].map(([x, width]) => (
-          <rect key={`${row.y}-${x}`} x={x} y={row.y} width={width} height="28" rx="5" className={row.fill} />
-        ))
-      )}
-    </svg>
-  )
-}
-
 const focusRing =
   "outline-none focus-visible:ring-3 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bee"
 
@@ -158,7 +94,7 @@ export default function Home() {
 
       <main>
         <section className="relative bg-bee">
-          <div className="mx-auto max-w-6xl px-5 pt-10 pb-6 sm:px-8 sm:pt-14 sm:pb-8">
+          <div className="mx-auto max-w-6xl px-5 pt-10 pb-10 sm:px-8 sm:pt-14 sm:pb-14">
             <h1 className="max-w-4xl font-display text-[clamp(2.9rem,8.4vw,6.5rem)] leading-[0.94] font-extrabold tracking-[-0.035em] text-balance">
               Buzz off the pauses, breaths and ums.
             </h1>
@@ -179,10 +115,10 @@ export default function Home() {
               <TimelineDemo />
             </div>
           </div>
-          <HoneyDrips />
+          <HoneyDrips seed={270} />
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 pt-32 pb-14 sm:px-8 sm:pt-48 sm:pb-20">
+        <section className="mx-auto max-w-6xl px-5 pt-36 pb-14 sm:px-8 sm:pt-52 sm:pb-20">
           <h2 className={heading}>It cuts what you&apos;d cut by hand</h2>
           <dl className="mt-9 grid gap-10 md:grid-cols-3">
             {removes.map((item) => (
@@ -195,21 +131,6 @@ export default function Home() {
               </div>
             ))}
           </dl>
-        </section>
-
-        <section className="bg-muted">
-          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-            <h2 className={heading}>One cut, every layer</h2>
-            <ol className="mt-9 grid gap-12 md:grid-cols-3 md:gap-10">
-              {steps.map((step) => (
-                <li key={step.title}>
-                  {step.picture}
-                  <h3 className="mt-6 font-display text-2xl font-bold">{step.title}</h3>
-                  <p className="mt-2 leading-relaxed text-pretty text-muted-foreground">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
         </section>
 
         <section id="install" className="bg-ink text-white">
@@ -228,9 +149,6 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <p className="mt-9 text-white/75">
-              Stuck? The full guide is in your download.
-            </p>
           </div>
         </section>
 
@@ -256,11 +174,11 @@ export default function Home() {
             <h2 className={`${heading} max-w-md`}>Give your next video a buzzcut</h2>
             <DownloadButton />
           </div>
-          <HoneyDrips />
+          <HoneyDrips seed={492} />
         </section>
       </main>
 
-      <footer className="overflow-hidden bg-ink px-3 pt-32 pb-3 sm:px-5 sm:pt-48 sm:pb-5">
+      <footer className="overflow-hidden bg-ink px-3 pt-36 pb-3 sm:px-5 sm:pt-52 sm:pb-5">
         {/* The box hugs the letters, so the word runs the full width at any size. */}
         <svg viewBox="6.9 0 369.6 67.9" aria-hidden="true" className="w-full fill-bee font-display text-[100px] font-extrabold tracking-[-0.035em]">
           <text y="66.2">{name}</text>
