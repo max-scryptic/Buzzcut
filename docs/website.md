@@ -33,13 +33,12 @@ src/
     not-found.tsx       Branded 404 (replaces Next's default and its "404: ..." title)
   components/
     ui/                 Generic widgets built on @base-ui/react (Button, Card, Field, Input, Label, Separator)
-    brand-logo.tsx      The bee (also drawn into the favicon and share image)
+    brand-logo.tsx      The bee, from public/brand (the Mac app uses the same mascot.svg)
     timeline-demo.tsx   The timeline on the home page that shows the cuts
     json-ld.tsx         Safe JSON-LD <script> + per-page WebPage/Breadcrumb graph
     em-dash-guard.tsx   Dev guard against em dashes in rendered text
   lib/
     site.ts             Brand facts, download link, site URL, indexability
-    bee.ts              The shapes of the bee, shared with plugin/Shared/Bee.swift
     seo.ts              Page registry + createMetadata()
     structured-data.ts  schema.org builders (Organization, WebSite, WebPage, FAQ, Article, ...)
     em-dash.ts          Em dash helpers used by the guard and the check script

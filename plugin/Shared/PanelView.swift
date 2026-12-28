@@ -32,7 +32,7 @@ struct PanelView: View {
 
   private var drop: some View {
     VStack(spacing: 12) {
-      Bee().frame(width: 104, height: 87)
+      Mascot().frame(height: 132)
       Text("Drop a clip or project here").font(.title2.weight(.semibold))
       Text("Empty space, breaths and filler words come out of every synced layer at once, and a new project appears in Final Cut. Your original isn’t changed.")
         .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 360)
@@ -99,6 +99,19 @@ struct Waveform: View {
     .background(Color.black.opacity(0.35)).clipShape(RoundedRectangle(cornerRadius: 6))
     .accessibilityLabel("Waveform with the removed parts highlighted")
   }
+}
+
+/// The bee, drawn from the same file as the website's.
+struct Mascot: View {
+  private static let image = Bundle.main.url(forResource: "mascot", withExtension: "svg").flatMap { NSImage(contentsOf: $0) }
+  var body: some View {
+    if let i = Self.image { Image(nsImage: i).resizable().scaledToFit().accessibilityHidden(true) }
+  }
+}
+
+extension Color {
+  static let bee = Color(red: 1, green: 0.784, blue: 0)
+  static let beeInk = Color(red: 0.078, green: 0.071, blue: 0.063)
 }
 
 private struct DropTarget: NSViewRepresentable {

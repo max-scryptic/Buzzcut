@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { cn } from "cn"
 
-import { Bee } from "@/components/brand-logo"
+import { Mascot } from "@/components/brand-logo"
 
 /*
  * An illustration of what the app does to a synced project: the same moments
@@ -149,9 +149,9 @@ export function TimelineDemo() {
         {cut && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 flex w-full animate-[bee-pass_1.1s_ease-in_forwards] items-start pt-2.5 motion-reduce:hidden"
+            className="pointer-events-none absolute inset-y-0 left-0 flex w-full animate-[bee-pass_1.1s_ease-in_forwards] items-center motion-reduce:hidden"
           >
-            <Bee ink="#ffc800" eye="#141210" className="w-20 sm:w-28" />
+            <Mascot className="w-24 sm:w-36" />
           </div>
         )}
       </div>

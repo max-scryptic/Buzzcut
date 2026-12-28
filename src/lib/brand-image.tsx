@@ -1,11 +1,16 @@
-import { Bee } from "@/components/brand-logo"
-import { siteConfig } from "@/lib/site"
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 
 /*
- * The brand tile for next/og ImageResponse (favicon, app icons, Open Graph
- * image). Satori only understands inline styles and flexbox, so this mirrors
- * BrandLogo without Tailwind.
+ * Brand artwork for next/og ImageResponse (favicon, app icons, Open Graph
+ * image), read from the same files the pages use. These routes are prerendered,
+ * so the files are only read during the build.
  */
+const artwork = (file: "icon.svg" | "mascot.svg") =>
+  `data:image/svg+xml;base64,${readFileSync(
+    join(process.cwd(), "public/brand", file),
+  ).toString("base64")}`
+
 export function BrandTile({
   size,
   radius = size * 0.22,
@@ -13,21 +18,26 @@ export function BrandTile({
   size: number
   radius?: number
 }) {
-  const width = Math.round(size * 0.76)
-
   return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        borderRadius: radius,
-        background: siteConfig.colors.brand,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Bee width={width} height={Math.round((width * 350) / 420)} />
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element -- next/og needs a plain img
+    <img
+      src={artwork("icon.svg")}
+      alt=""
+      width={size}
+      height={size}
+      style={{ borderRadius: radius }}
+    />
+  )
+}
+
+export function BrandMascot({ width }: { width: number }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- next/og needs a plain img
+    <img
+      src={artwork("mascot.svg")}
+      alt=""
+      width={width}
+      height={Math.round((width * 456) / 548)}
+    />
   )
 }

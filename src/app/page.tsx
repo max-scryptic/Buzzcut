@@ -1,6 +1,6 @@
 import type { SoftwareApplication } from "schema-dts"
 
-import { Bee, BrandLogo } from "@/components/brand-logo"
+import { BrandLogo, Mascot } from "@/components/brand-logo"
 import { PageJsonLd } from "@/components/json-ld"
 import { TimelineDemo } from "@/components/timeline-demo"
 import { createMetadata, pages } from "@/lib/seo"
@@ -123,7 +123,7 @@ export default function Home() {
       <div className="-mb-px bg-bee pb-px">
         <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <a href="#top" className={`flex items-center gap-2.5 rounded-md ${focusRing}`}>
-            <Bee className="w-12" />
+            <Mascot className="w-14" />
             <span className="font-display text-2xl font-extrabold tracking-tight">{name}</span>
           </a>
           <nav aria-label="Main" className="flex items-center gap-5 text-sm font-medium sm:gap-7 sm:text-base">
@@ -140,20 +140,24 @@ export default function Home() {
             <h1 className="max-w-4xl font-display text-[clamp(2.9rem,8.4vw,6.5rem)] leading-[0.94] font-extrabold tracking-[-0.035em] text-balance">
               Buzz off the pauses, breaths and ums.
             </h1>
-            <div className="mt-7 grid gap-8 sm:mt-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div className="relative mt-7 sm:mt-9">
               <p className="max-w-xl text-lg leading-relaxed text-pretty sm:text-xl">
                 {name} is a Final Cut Pro extension for talking videos. Drop in a synced
                 project and it cuts the same moments from your camera, screen recording and
                 mic, so everything stays in sync.
               </p>
-              <div className="flex flex-col items-start gap-3">
+              <div className="mt-8 flex flex-col items-start gap-3">
                 <DownloadButton />
-                <p className="max-w-xs text-sm">
+                <p className="max-w-44 text-sm sm:max-w-xs">
                   Free beta. Needs Apple silicon, macOS {app.macOS} and Final Cut Pro {app.finalCut} or later.
                 </p>
               </div>
             </div>
-            <div className="mt-12 sm:mt-16">
+            <div className="relative mt-10 sm:mt-14">
+              <Mascot
+                priority
+                className="absolute right-0 bottom-full -mb-2 w-32 sm:right-4 sm:-mb-5 sm:w-72 lg:right-8 lg:-mb-8 lg:w-104"
+              />
               <TimelineDemo />
             </div>
           </div>
@@ -239,7 +243,10 @@ export default function Home() {
 
         <section className="bg-bee">
           <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-5 py-16 sm:px-8 sm:py-20 md:flex-row md:items-center md:justify-between">
-            <h2 className={`${heading} max-w-xl`}>Give your next video a buzzcut</h2>
+            <div className="flex items-center gap-6 sm:gap-10">
+              <Mascot className="w-28 shrink-0 sm:w-44" />
+              <h2 className={`${heading} max-w-md`}>Give your next video a buzzcut</h2>
+            </div>
             <DownloadButton />
           </div>
         </section>

@@ -27,6 +27,6 @@ The panel links to the ProExtension frameworks inside Final Cut itself, so Final
 
 This makes `dist/Buzzcut.zip`, with the app and the install guide inside. The app is signed anonymously, and the script stops if it finds the builder's home folder or email address in it. Publish it with:
 
-    gh release create v0.1.0 dist/Buzzcut.zip --title "Buzzcut 0.1.0"
+    gh release create v0.1.1 dist/Buzzcut.zip --title "Buzzcut 0.1.1"
 
 The website always links to the newest release, so keep the file name `Buzzcut.zip`. With a paid Apple Developer account, sign with a Developer ID and notarize it, and people won't need the "Open Anyway" step.

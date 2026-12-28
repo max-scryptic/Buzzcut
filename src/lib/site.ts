@@ -47,7 +47,7 @@ export const siteConfig = {
   sameAs: [] as string[],
   // The Mac app. release.sh in plugin/ makes the zip; GitHub serves the newest.
   app: {
-    version: "0.1.0",
+    version: "0.1.1",
     downloadUrl:
       "https://github.com/max-scryptic/Buzzcut/releases/latest/download/Buzzcut.zip",
     repoUrl: "https://github.com/max-scryptic/Buzzcut",

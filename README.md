@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Buzzcut app icon: a bee with a waveform for a body"></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="Buzzcut app icon: a smirking bee"></p>
 
 # Buzzcut
 
